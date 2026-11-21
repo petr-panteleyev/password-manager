@@ -1,0 +1,26 @@
+<!-- Copyright © 2026 Petr Panteleyev -->
+<!-- SPDX-License-Identifier: BSD-2-Clause -->
+<assembly>
+    <id>linux-x86_64</id>
+    <formats>
+        <format>tar.gz</format>
+    </formats>
+    <includeBaseDirectory>false</includeBaseDirectory>
+    <fileSets>
+        <fileSet>
+            <directory>${project.basedir}/target/dist/Password Manager</directory>
+            <outputDirectory>password-manager-${project.version}</outputDirectory>
+            <includes>
+                <include>**/*</include>
+            </includes>
+        </fileSet>
+        <fileSet>
+            <directory>bin</directory>
+            <outputDirectory>password-manager-${project.version}</outputDirectory>
+            <includes>
+                <include>password-manager.sh</include>
+            </includes>
+            <fileMode>0755</fileMode>
+        </fileSet>
+    </fileSets>
+</assembly>

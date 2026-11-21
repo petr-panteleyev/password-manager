@@ -1,7 +1,5 @@
-/*
- Copyright © 2017-2023 Petr Panteleyev <petr@panteleyev.org>
- SPDX-License-Identifier: BSD-2-Clause
- */
+// Copyright © 2017-2026 Petr Panteleyev
+// SPDX-License-Identifier: BSD-2-Clause
 package org.panteleyev.pwdmanager.model;
 
 import javafx.collections.FXCollections;
@@ -12,6 +10,8 @@ import org.panteleyev.pwdmanager.cells.PictureListCell;
 
 import java.util.Arrays;
 import java.util.Comparator;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 import static java.util.Objects.requireNonNull;
 
@@ -86,6 +86,8 @@ public enum Picture {
     YAHOO,
     YANDEX;
 
+    private static final Logger LOGGER = Logger.getLogger(Picture.class.getName());
+
     public static final int SMALL_IMAGE_SIZE = 24;
     public static final int BIG_IMAGE_SIZE = 48;
 
@@ -124,6 +126,7 @@ public enum Picture {
         try {
             return valueOf(stringValue.toUpperCase());
         } catch (Exception ex) {
+            LOGGER.log(Level.WARNING, "Failed to parse picture: " + stringValue, ex);
             return GENERIC;
         }
     }

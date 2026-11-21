@@ -7,7 +7,7 @@
 
     <groupId>org.panteleyev</groupId>
     <artifactId>password-manager</artifactId>
-    <version>26.10.2</version>
+    <version>26.11.1</version>
     <packaging>jar</packaging>
 
     <profiles>
@@ -83,7 +83,7 @@
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <maven.compiler.release>25</maven.compiler.release>
+        <maven.compiler.release>27</maven.compiler.release>
         <maven.build.timestamp.format>yyyy-MM-dd'T'HH:mm:ss'Z'</maven.build.timestamp.format>
         <appModule>password.manager</appModule>
         <appMainClass>org.panteleyev.pwdmanager.PasswordManagerApplication</appMainClass>
@@ -96,9 +96,10 @@
         <mavenSurefirePluginVersion>3.5.4</mavenSurefirePluginVersion>
         <mavenDependencyPluginVersion>3.9.0</mavenDependencyPluginVersion>
         <mavenExecPluginVersion>3.5.0</mavenExecPluginVersion>
+        <mavenAssemblyPluginVersion>3.8.0</mavenAssemblyPluginVersion>
         <jpackageMavenPluginVersion>1.8.0</jpackageMavenPluginVersion>
         <!-- Dependencies -->
-        <javaFxVersion>27</javaFxVersion>
+        <javaFxVersion>27.0.1</javaFxVersion>
         <javaXmlVersion>1.0.0</javaXmlVersion>
         <javaCryptoVersion>1.0.0</javaCryptoVersion>
         <javaFxHelpersVersion>2.6.0</javaFxHelpersVersion>
@@ -181,6 +182,8 @@
     </dependencies>
 
     <build>
+        <defaultGoal>clean verify</defaultGoal>
+
         <resources>
             <resource>
                 <directory>${project.basedir}/src/main/resources</directory>
@@ -296,6 +299,24 @@
                         <stripNativeCommands>true</stripNativeCommands>
                     </jLink>
                 </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-assembly-plugin</artifactId>
+                <version>${mavenAssemblyPluginVersion}</version>
+                <configuration>
+                    <descriptors>
+                        <descriptor>src/main/assembly/linux-tarball.xml</descriptor>
+                    </descriptors>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>create-tarball</id>
+                        <goals>
+                            <goal>single</goal>
+                        </goals>
+                    </execution>
+                </executions>
             </plugin>
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>

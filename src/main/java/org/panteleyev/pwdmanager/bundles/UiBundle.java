@@ -4,7 +4,7 @@ package org.panteleyev.pwdmanager.bundles;
 
 import java.util.ListResourceBundle;
 
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18M_FIELDS;
+import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_FIELDS;
 import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_ACTION;
 import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_ADD;
 import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_BACKGROUND;
@@ -130,7 +130,7 @@ public class UiBundle extends ListResourceBundle {
                 {I18N_FAVORITE, "Favorite"},
                 {I18N_FIELD_NAME, "Field Name"},
                 {I18N_FIELD_VALUE, "Field Value"},
-                {I18M_FIELDS, "Fields"},
+                {I18N_FIELDS, "Fields"},
                 {I18N_FILE, "File"},
                 {I18N_FILTER, "Filter"},
                 {I18N_FONTS, "Fonts"},

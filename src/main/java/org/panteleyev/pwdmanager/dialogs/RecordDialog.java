@@ -4,10 +4,8 @@ package org.panteleyev.pwdmanager.dialogs;
 
 import javafx.collections.FXCollections;
 import javafx.scene.control.ComboBox;
-import javafx.scene.control.Control;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
-import org.controlsfx.validation.ValidationResult;
 import org.controlsfx.validation.ValidationSupport;
 import org.panteleyev.fx.BaseDialog;
 import org.panteleyev.fx.Controller;
@@ -28,6 +26,7 @@ import static org.panteleyev.pwdmanager.Styles.STYLE_GRID_PANE;
 import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_ICON;
 import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_TITLE;
 import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_TYPE;
+import static org.panteleyev.pwdmanager.dialogs.ValidationHelper.registerNotEmptyValidator;
 import static org.panteleyev.pwdmanager.settings.Settings.settings;
 
 abstract class RecordDialog extends BaseDialog<Card> {
@@ -78,8 +77,7 @@ abstract class RecordDialog extends BaseDialog<Card> {
     }
 
     void setupValidator() {
-        validation.registerValidator(nameEdit, (Control c, String _) ->
-                ValidationResult.fromErrorIf(c, null, nameEdit.getText().isEmpty()));
+        registerNotEmptyValidator(validation, nameEdit);
         validation.initInitialDecoration();
     }
 

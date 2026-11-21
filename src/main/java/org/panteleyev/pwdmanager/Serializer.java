@@ -45,6 +45,7 @@ public class Serializer {
             try {
                 return valueOf(value);
             } catch (Exception ex) {
+                LOGGER.log(Level.WARNING, "Failed to parse card class: " + value, ex);
                 return UNKNOWN;
             }
         }

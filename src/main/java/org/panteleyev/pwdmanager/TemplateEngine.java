@@ -1,7 +1,5 @@
-/*
- Copyright © 2021-2024 Petr Panteleyev <petr@panteleyev.org>
- SPDX-License-Identifier: BSD-2-Clause
- */
+// Copyright © 2021-2026 Petr Panteleyev
+// SPDX-License-Identifier: BSD-2-Clause
 package org.panteleyev.pwdmanager;
 
 import java.io.BufferedReader;
@@ -45,12 +43,12 @@ public final class TemplateEngine {
         try (var in = new BufferedReader(new InputStreamReader(
                 requireNonNull(getClass().getResourceAsStream(TEMPLATE_PATH + template.getFileName())))
         ); var out = new ByteArrayOutputStream(); var writer = new OutputStreamWriter(out)) {
-            while (in.ready()) {
-                var string = in.readLine();
+            String line;
+            while ((line = in.readLine()) != null) {
                 for (var e : model.entrySet()) {
-                    string = string.replace("${" + e.getKey() + "}", e.getValue().toString());
+                    line = line.replace("${" + e.getKey() + "}", e.getValue().toString());
                 }
-                writer.append(string);
+                writer.append(line);
                 writer.append('\n');
             }
             writer.flush();

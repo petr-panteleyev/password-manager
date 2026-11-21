@@ -1,5 +1,9 @@
 # Password Manager
 
+[![License](./docs/license-bsd-2.svg)](LICENSE)
+![Java](./docs/java-27.svg)
+![JavaFX](./docs/javafx-27.svg)
+
 Desktop application to store passwords, credit card numbers and other sensitive information.
 The application uses 256-bit AES encryption.
 

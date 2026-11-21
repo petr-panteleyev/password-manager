@@ -50,7 +50,7 @@ import static org.panteleyev.pwdmanager.Shortcuts.SHORTCUT_G;
 import static org.panteleyev.pwdmanager.Shortcuts.SHORTCUT_N;
 import static org.panteleyev.pwdmanager.Shortcuts.SHORTCUT_U;
 import static org.panteleyev.pwdmanager.Styles.STYLE_GRID_PANE;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18M_FIELDS;
+import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_FIELDS;
 import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_ADD;
 import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_CARD;
 import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_DELETE;
@@ -118,7 +118,7 @@ public final class EditCardDialog extends BaseDialog<Card> {
         var noteEditor = new TextArea();
 
         var tabPane = new TabPane(
-                tab(string(UI_BUNDLE, I18M_FIELDS), pane),
+                tab(string(UI_BUNDLE, I18N_FIELDS), pane),
                 tab(string(UI_BUNDLE, I18N_NOTES), noteEditor),
                 tab(string(UI_BUNDLE, I18N_PROPERTIES), optionsPane));
 

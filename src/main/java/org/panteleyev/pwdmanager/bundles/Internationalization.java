@@ -34,7 +34,7 @@ public final class Internationalization {
     public static final String I18N_FAVORITE = "I18N_FAVORITE";
     public static final String I18N_FIELD_NAME = "I18N_FIELD_NAME";
     public static final String I18N_FIELD_VALUE = "I18N_FIELD_VALUE";
-    public static final String I18M_FIELDS = "I18M_FIELDS";
+    public static final String I18N_FIELDS = "I18N_FIELDS";
     public static final String I18N_FILE = "I18N_FILE";
     public static final String I18N_FILTER = "I18N_FILTER";
     public static final String I18N_FONTS = "I18N_FONTS";

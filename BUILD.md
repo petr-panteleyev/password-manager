@@ -1,13 +1,14 @@
 # Build
 
 Prerequisites:
-- JDK 25+
+
+- JDK 27+
 - JavaFX 27
 - Maven 3.9+
 
-```shell script
-export JAVA_HOME=/path/to/jdk-25
-mvn clean verify
+```shell
+export JAVA_HOME=/path/to/jdk-27
+mvn
 ```
 
 Application JAR and all dependencies will be placed in ```target/jmods```.
@@ -35,16 +36,16 @@ On these platfors ```target/dist``` directory will contain an installation packa
 
 ## Linux
 
-On Linux ```target/dist``` directory will contain an application image that can be moved to the desired location
-and launched as ```bin/Password\ Manager```.
-
-There is a convenience script ```bin/install.sh``` that can be used to automatically install and create desktop link 
-file ```$HOME/.local/share/applications/password-manager.desktop```
-
-**Example**:
-
 ```shell
-./bin/install.sh ~/apps
+mvn -DskipTests=true clean verify jpackage:jpackage assembly:single
 ```
 
-An application will be installed into ```~/apps/password-manager``` directory.
+```target``` directory will contain tarboll named as `password-manager-${project.version}-linux-x86_64.tar.gz` with the
+folowing structure:
+
+```text
+password-manager-${project.version}/
+├── password-manager.sh
+├── bin/
+└── lib/
+```
