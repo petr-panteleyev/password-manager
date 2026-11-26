@@ -1,7 +1,5 @@
-/*
- Copyright © 2021-2023 Petr Panteleyev <petr@panteleyev.org>
- SPDX-License-Identifier: BSD-2-Clause
- */
+// Copyright (c) Petr Panteleyev
+// SPDX-License-Identifier: MIT
 package org.panteleyev.pwdmanager.settings;
 
 import javafx.scene.paint.Color;

@@ -1,5 +1,5 @@
-// Copyright © 2017-2026 Petr Panteleyev
-// SPDX-License-Identifier: BSD-2-Clause
+// Copyright (c) Petr Panteleyev
+// SPDX-License-Identifier: MIT
 package org.panteleyev.pwdmanager.dialogs;
 
 import javafx.beans.binding.DoubleBinding;
@@ -25,6 +25,7 @@ import org.panteleyev.fx.Controller;
 import org.panteleyev.fx.factories.TableFactory;
 import org.panteleyev.password.PasswordGenerator;
 import org.panteleyev.pwdmanager.EditableField;
+import org.panteleyev.pwdmanager.bundles.I18N;
 import org.panteleyev.pwdmanager.cells.EditRecordFieldTypeCell;
 import org.panteleyev.pwdmanager.cells.EditRecordFieldValueCell;
 import org.panteleyev.pwdmanager.model.Card;
@@ -38,7 +39,6 @@ import static javafx.scene.control.ButtonType.OK;
 import static org.panteleyev.fx.factories.LabelFactory.label;
 import static org.panteleyev.fx.factories.MenuFactory.menuItem;
 import static org.panteleyev.fx.factories.StringFactory.COLON;
-import static org.panteleyev.fx.factories.StringFactory.string;
 import static org.panteleyev.fx.factories.TabFactory.tab;
 import static org.panteleyev.fx.factories.grid.GridPaneFactory.gridPane;
 import static org.panteleyev.fx.factories.grid.GridRow.gridRow;
@@ -50,19 +50,15 @@ import static org.panteleyev.pwdmanager.Shortcuts.SHORTCUT_G;
 import static org.panteleyev.pwdmanager.Shortcuts.SHORTCUT_N;
 import static org.panteleyev.pwdmanager.Shortcuts.SHORTCUT_U;
 import static org.panteleyev.pwdmanager.Styles.STYLE_GRID_PANE;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_FIELDS;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_ADD;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_CARD;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_DELETE;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_DOWN;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_GENERATE;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_ICON;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_NEW_FIELD;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_NOTES;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_PROPERTIES;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_SURE_TO_DELETE_FIELD;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_TITLE;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_UP;
+import static org.panteleyev.pwdmanager.bundles.I18N.CARD;
+import static org.panteleyev.pwdmanager.bundles.I18N.I18N_FIELDS;
+import static org.panteleyev.pwdmanager.bundles.I18N.I18N_GENERATE;
+import static org.panteleyev.pwdmanager.bundles.I18N.I18N_ICON;
+import static org.panteleyev.pwdmanager.bundles.I18N.I18N_NEW_FIELD;
+import static org.panteleyev.pwdmanager.bundles.I18N.I18N_NOTES;
+import static org.panteleyev.pwdmanager.bundles.I18N.I18N_PROPERTIES;
+import static org.panteleyev.pwdmanager.bundles.I18N.I18N_SURE_TO_DELETE_FIELD;
+import static org.panteleyev.pwdmanager.bundles.I18N.I18N_TITLE;
 import static org.panteleyev.pwdmanager.settings.Settings.settings;
 
 public final class EditCardDialog extends BaseDialog<Card> {
@@ -84,13 +80,13 @@ public final class EditCardDialog extends BaseDialog<Card> {
                         .toList()
         );
 
-        setTitle(UI_BUNDLE.getString(I18N_CARD));
+        setTitle(UI_BUNDLE.get(CARD));
 
         cardContentView.getColumns().setAll(
                 createEditorColumns()
         );
 
-        generateMenuItem = menuItem(string(UI_BUNDLE, I18N_GENERATE), _ -> onGeneratePassword());
+        generateMenuItem = menuItem(UI_BUNDLE.get(I18N_GENERATE), _ -> onGeneratePassword());
         generateMenuItem.setAccelerator(SHORTCUT_G);
 
         var contextMenu = createContextMenu();
@@ -108,8 +104,8 @@ public final class EditCardDialog extends BaseDialog<Card> {
 
         var optionsPane = gridPane(
                 List.of(
-                        gridRow(label(string(UI_BUNDLE, I18N_TITLE, COLON)), cardNameEdit),
-                        gridRow(label(string(UI_BUNDLE, I18N_ICON, COLON)), pictureList)
+                        gridRow(label(UI_BUNDLE.get(I18N_TITLE, COLON)), cardNameEdit),
+                        gridRow(label(UI_BUNDLE.get(I18N_ICON, COLON)), pictureList)
                 ),
                 null, List.of(STYLE_GRID_PANE));
         optionsPane.setPadding(new Insets(5, 5, 5, 5));
@@ -118,9 +114,9 @@ public final class EditCardDialog extends BaseDialog<Card> {
         var noteEditor = new TextArea();
 
         var tabPane = new TabPane(
-                tab(string(UI_BUNDLE, I18N_FIELDS), pane),
-                tab(string(UI_BUNDLE, I18N_NOTES), noteEditor),
-                tab(string(UI_BUNDLE, I18N_PROPERTIES), optionsPane));
+                tab(UI_BUNDLE.get(I18N_FIELDS), pane),
+                tab(UI_BUNDLE.get(I18N_NOTES), noteEditor),
+                tab(UI_BUNDLE.get(I18N_PROPERTIES), optionsPane));
 
         getDialogPane().setContent(tabPane);
         createDefaultButtons(UI_BUNDLE);
@@ -154,13 +150,13 @@ public final class EditCardDialog extends BaseDialog<Card> {
     }
 
     private ContextMenu createContextMenu() {
-        var addFieldMenuItem = menuItem(string(UI_BUNDLE, I18N_ADD), _ -> onNewField());
+        var addFieldMenuItem = menuItem(UI_BUNDLE.get(I18N.ADD), _ -> onNewField());
         addFieldMenuItem.setAccelerator(SHORTCUT_N);
-        var deleteFieldMenuItem = menuItem(string(UI_BUNDLE, I18N_DELETE), _ -> onDeleteField());
+        var deleteFieldMenuItem = menuItem(UI_BUNDLE.get(I18N.DELETE), _ -> onDeleteField());
         deleteFieldMenuItem.setAccelerator(DELETE);
-        var fieldUpMenuItem = menuItem(string(UI_BUNDLE, I18N_UP), _ -> onFieldUp());
+        var fieldUpMenuItem = menuItem(UI_BUNDLE.get(I18N.I18N_UP), _ -> onFieldUp());
         fieldUpMenuItem.setAccelerator(SHORTCUT_U);
-        var fieldDownMenuItem = menuItem(string(UI_BUNDLE, I18N_DOWN), _ -> onFieldDown());
+        var fieldDownMenuItem = menuItem(UI_BUNDLE.get(I18N.DOWN), _ -> onFieldDown());
         fieldDownMenuItem.setAccelerator(SHORTCUT_D);
 
         return new ContextMenu(
@@ -221,14 +217,14 @@ public final class EditCardDialog extends BaseDialog<Card> {
     }
 
     private void onNewField() {
-        var f = new EditableField(FieldType.STRING, string(UI_BUNDLE, I18N_NEW_FIELD), "");
+        var f = new EditableField(FieldType.STRING, UI_BUNDLE.get(I18N_NEW_FIELD), "");
         editableFields.add(f);
         cardContentView.getSelectionModel().select(f);
     }
 
     private void onDeleteField() {
         getSelectedField().ifPresent(sel -> {
-            var message = String.format(string(UI_BUNDLE, I18N_SURE_TO_DELETE_FIELD), sel.getName());
+            var message = String.format(UI_BUNDLE.get(I18N_SURE_TO_DELETE_FIELD), sel.getName());
             newConfirmationAlert(message).showAndWait()
                     .filter(x -> x == ButtonType.YES)
                     .ifPresent(_ -> editableFields.remove(sel));

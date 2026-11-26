@@ -1,5 +1,5 @@
-// Copyright © 2026 Petr Panteleyev
-// SPDX-License-Identifier: BSD-2-Clause
+// Copyright (c) Petr Panteleyev
+// SPDX-License-Identifier: MIT
 package org.panteleyev.pwdmanager.service;
 
 import org.panteleyev.crypto.AES;
@@ -20,24 +20,9 @@ import java.util.logging.Logger;
 
 import static java.util.Objects.requireNonNull;
 
-/// Service responsible for loading and saving password wallet files.
-///
-/// Encapsulates all file I/O operations including encryption, decryption, and XML serialization/deserialization.
-/// Provides structured error handling via [FileServiceException].
-///
-/// This class is thread-safe for concurrent read operations. Write operations should be serialized by the caller.
 public final class FileService {
     private static final Logger LOGGER = Logger.getLogger(FileService.class.getName());
 
-    /// Loads wallet records from the specified file.
-    ///
-    /// If the password is empty, the file is read as unencrypted XML. Otherwise, the file is decrypted using AES-256
-    /// before parsing.
-    ///
-    /// @param file     the file to load from
-    /// @param password the decryption password, or empty string for unencrypted files
-    /// @return the list of wallet records
-    /// @throws FileServiceException if the file cannot be read or decrypted
     public List<WalletRecord> loadDocument(File file, String password) throws FileServiceException {
         requireNonNull(file, "file must not be null");
 
@@ -69,15 +54,6 @@ public final class FileService {
         }
     }
 
-    /// Saves wallet records to the specified file.
-    ///
-    /// If the password is empty, the file is written as unencrypted XML. Otherwise, the data is encrypted using AES-256
-    /// before writing.
-    ///
-    /// @param file     the file to save to
-    /// @param password the encryption password, or empty string for unencrypted files
-    /// @param records  the list of wallet records to save
-    /// @throws FileServiceException if the file cannot be written or encrypted
     public void writeDocument(File file, String password, List<WalletRecord> records) throws FileServiceException {
         requireNonNull(file, "file must not be null");
         requireNonNull(records, "records must not be null");
@@ -107,12 +83,6 @@ public final class FileService {
         }
     }
 
-    /// Decrypts an input stream using the given password.
-    ///
-    /// @param inputStream the encrypted input stream
-    /// @param password    the decryption password, or empty string for unencrypted streams
-    /// @return a stream containing the decrypted data
-    /// @throws IOException if decryption fails
     public InputStream decrypt(InputStream inputStream, String password) throws IOException {
         try (var outputStream = new ByteArrayOutputStream()) {
             if (password != null && !password.isEmpty()) {
@@ -126,12 +96,6 @@ public final class FileService {
         }
     }
 
-    /// Encrypts and serializes records to an output stream.
-    ///
-    /// @param outputStream the output stream to write to
-    /// @param password     the encryption password, or empty string for unencrypted output
-    /// @param records      the records to serialize
-    /// @throws IOException if encryption or serialization fails
     private void encrypt(OutputStream outputStream, String password, List<WalletRecord> records) throws IOException {
         if (password != null && !password.isEmpty()) {
             try (var cOut = AES.aes256().getOutputStream(outputStream, password)) {

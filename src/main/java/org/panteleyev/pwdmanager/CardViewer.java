@@ -1,5 +1,5 @@
-// Copyright © 2017-2026 Petr Panteleyev
-// SPDX-License-Identifier: BSD-2-Clause
+// Copyright (c) Petr Panteleyev
+// SPDX-License-Identifier: MIT
 package org.panteleyev.pwdmanager;
 
 import javafx.geometry.HPos;
@@ -22,6 +22,7 @@ import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
+import org.panteleyev.pwdmanager.bundles.I18N;
 import org.panteleyev.pwdmanager.dialogs.TotpDialog;
 import org.panteleyev.pwdmanager.model.Card;
 import org.panteleyev.pwdmanager.model.CardType;
@@ -33,7 +34,6 @@ import org.panteleyev.pwdmanager.model.Picture;
 import java.util.List;
 
 import static org.panteleyev.fx.factories.MenuFactory.menuItem;
-import static org.panteleyev.fx.factories.StringFactory.string;
 import static org.panteleyev.fx.factories.TabFactory.tab;
 import static org.panteleyev.pwdmanager.Constants.MASK;
 import static org.panteleyev.pwdmanager.Constants.UI_BUNDLE;
@@ -42,8 +42,7 @@ import static org.panteleyev.pwdmanager.Styles.STYLE_CARD_CONTENT_TITLE;
 import static org.panteleyev.pwdmanager.Styles.STYLE_FIELD_NAME;
 import static org.panteleyev.pwdmanager.Styles.STYLE_FIELD_VALUE;
 import static org.panteleyev.pwdmanager.Styles.STYLE_GRID_PANE;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_COPY;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_NOTES;
+import static org.panteleyev.pwdmanager.bundles.I18N.I18N_NOTES;
 import static org.panteleyev.pwdmanager.model.Picture.SMALL_IMAGE_SIZE;
 import static org.panteleyev.pwdmanager.model.Picture.imageView;
 
@@ -146,7 +145,7 @@ final class CardViewer extends BorderPane {
             noteArea.setText(note);
         }
 
-        noteTab.setText(string(UI_BUNDLE, I18N_NOTES));
+        noteTab.setText(UI_BUNDLE.get(I18N_NOTES));
         tabPane.getSelectionModel().selectFirst();
     }
 
@@ -183,7 +182,7 @@ final class CardViewer extends BorderPane {
     private ContextMenu createContextMenu(FieldWrapper field) {
         var contextMenu = new ContextMenu();
 
-        var copyMenuItem = new MenuItem(UI_BUNDLE.getString(I18N_COPY) + " '" + field.getName() + "'");
+        var copyMenuItem = new MenuItem(UI_BUNDLE.get(I18N.COPY) + " '" + field.getName() + "'");
         copyMenuItem.setOnAction(_ -> onCopy(field.getField()));
         contextMenu.getItems().add(copyMenuItem);
 

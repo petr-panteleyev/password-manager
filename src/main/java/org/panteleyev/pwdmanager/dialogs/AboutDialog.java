@@ -1,5 +1,5 @@
-// Copyright © 2017-2026 Petr Panteleyev
-// SPDX-License-Identifier: BSD-2-Clause
+// Copyright (c) Petr Panteleyev
+// SPDX-License-Identifier: MIT
 package org.panteleyev.pwdmanager.dialogs;
 
 import javafx.scene.control.ButtonType;
@@ -34,8 +34,6 @@ public final class AboutDialog extends BaseDialog<Object> {
         }
     }
 
-    private static final String YEAR = Integer.toString(LocalDate.now().getYear());
-
     private static final String RUNTIME = System.getProperty("java.vm.version") + " " + System.getProperty("os.arch");
     private static final String VM = System.getProperty("java.vm.name") + " by " + System.getProperty("java.vm.vendor");
     private static final BuildInformation BUILD = BuildInformation.load();
@@ -68,7 +66,7 @@ public final class AboutDialog extends BaseDialog<Object> {
                         label("VM: " + VM)
                 ),
                 vBox(SMALL_SPACING,
-                        label("Copyright © 2017-" + YEAR + " Petr Panteleyev")
+                        label("Copyright (c) Petr Panteleyev")
                 )
         );
 

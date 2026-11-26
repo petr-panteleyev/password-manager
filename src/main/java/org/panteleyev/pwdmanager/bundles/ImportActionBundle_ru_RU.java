@@ -1,15 +1,12 @@
-/*
- Copyright © 2021-2024 Petr Panteleyev <petr@panteleyev.org>
- SPDX-License-Identifier: BSD-2-Clause
- */
+// Copyright (c) Petr Panteleyev
+// SPDX-License-Identifier: MIT
 package org.panteleyev.pwdmanager.bundles;
 
 import org.panteleyev.pwdmanager.model.ImportAction;
-
-import java.util.ListResourceBundle;
+import org.panteleyev.util.StringBundle;
 
 @SuppressWarnings("unused")
-public class ImportActionBundle_ru_RU extends ListResourceBundle {
+public class ImportActionBundle_ru_RU extends StringBundle {
     @Override
     protected Object[][] getContents() {
         return new Object[][]{

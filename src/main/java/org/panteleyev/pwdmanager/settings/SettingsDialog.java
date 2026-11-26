@@ -1,5 +1,5 @@
-// Copyright © 2020-2026 Petr Panteleyev
-// SPDX-License-Identifier: BSD-2-Clause
+// Copyright (c) Petr Panteleyev
+// SPDX-License-Identifier: MIT
 package org.panteleyev.pwdmanager.settings;
 
 import javafx.event.ActionEvent;
@@ -16,6 +16,7 @@ import org.controlsfx.dialog.FontSelectorDialog;
 import org.controlsfx.validation.ValidationSupport;
 import org.panteleyev.fx.BaseDialog;
 import org.panteleyev.fx.Controller;
+import org.panteleyev.pwdmanager.bundles.I18N;
 import org.panteleyev.pwdmanager.model.FieldType;
 import org.panteleyev.pwdmanager.model.ImportAction;
 
@@ -42,31 +43,17 @@ import static org.panteleyev.pwdmanager.Constants.UI_BUNDLE;
 import static org.panteleyev.pwdmanager.Styles.BIG_SPACING;
 import static org.panteleyev.pwdmanager.Styles.SMALL_SPACING;
 import static org.panteleyev.pwdmanager.Styles.STYLE_GRID_PANE;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_COLORS;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_CONTROLS;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_DIALOGS;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_DIGITS;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_FIELD_NAME;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_FIELD_VALUE;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_FONTS;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_IMPORT;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_LENGTH;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_LOWER_CASE;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_MENU;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_OPTIONS;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_PASSWORDS;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_SYMBOLS;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_TEXT;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_UPPER_CASE;
+import static org.panteleyev.pwdmanager.bundles.I18N.COLORS;
+import static org.panteleyev.pwdmanager.bundles.I18N.OPTIONS;
 import static org.panteleyev.pwdmanager.settings.Settings.settings;
 
 public final class SettingsDialog extends BaseDialog<ButtonType> {
     private final ComboBox<FieldType> typeComboBox = new ComboBox<>();
 
-    private final CheckBox digitsCheckBox = new CheckBox(string(UI_BUNDLE, I18N_DIGITS));
-    private final CheckBox upperCaseCheckBox = new CheckBox(string(UI_BUNDLE, I18N_UPPER_CASE));
-    private final CheckBox lowerCaseCheckBox = new CheckBox(string(UI_BUNDLE, I18N_LOWER_CASE));
-    private final CheckBox symbolsCheckBox = new CheckBox(string(UI_BUNDLE, I18N_SYMBOLS));
+    private final CheckBox digitsCheckBox = new CheckBox(UI_BUNDLE.get(I18N.DIGITS));
+    private final CheckBox upperCaseCheckBox = new CheckBox(UI_BUNDLE.get(I18N.UPPER_CASE));
+    private final CheckBox lowerCaseCheckBox = new CheckBox(UI_BUNDLE.get(I18N.LOWER_CASE));
+    private final CheckBox symbolsCheckBox = new CheckBox(UI_BUNDLE.get(I18N.SYMBOLS));
     private final ComboBox<Integer> lengthComboBox = new ComboBox<>();
 
     // Font text fields
@@ -85,7 +72,7 @@ public final class SettingsDialog extends BaseDialog<ButtonType> {
 
     public SettingsDialog(Controller owner) {
         super(owner, settings().getDialogCssFileUrl());
-        setTitle(string(UI_BUNDLE, I18N_OPTIONS));
+        setTitle(UI_BUNDLE.get(OPTIONS));
 
         controlsFontField.setEditable(false);
         menuFontField.setEditable(false);
@@ -115,28 +102,28 @@ public final class SettingsDialog extends BaseDialog<ButtonType> {
         var vBox = vBox(BIG_SPACING,
                 hBox(SMALL_SPACING, typeComboBox),
                 hBox(SMALL_SPACING, upperCaseCheckBox, lowerCaseCheckBox, digitsCheckBox, symbolsCheckBox),
-                hBox(SMALL_SPACING, label(string(UI_BUNDLE, I18N_LENGTH, COLON)), lengthComboBox)
+                hBox(SMALL_SPACING, label(UI_BUNDLE.get(I18N.LENGTH, COLON)), lengthComboBox)
         );
         vBox.setPadding(new Insets(BIG_SPACING, 0, BIG_SPACING, 0));
 
         getDialogPane().setContent(
                 new TabPane(
-                        tab(string(UI_BUNDLE, I18N_PASSWORDS), vBox),
-                        tab(string(UI_BUNDLE, I18N_FONTS),
+                        tab(UI_BUNDLE.get(I18N.PASSWORDS), vBox),
+                        tab(UI_BUNDLE.get(I18N.FONTS),
                                 vBox(10,
-                                        titledPane(string(UI_BUNDLE, I18N_CONTROLS),
+                                        titledPane(UI_BUNDLE.get(I18N.CONTROLS),
                                                 gridPane(List.of(
-                                                        gridRow(label(string(UI_BUNDLE, I18N_TEXT, COLON)),
+                                                        gridRow(label(UI_BUNDLE.get(I18N.TEXT, COLON)),
                                                                 controlsFontField,
                                                                 button(ELLIPSIS,
                                                                         _ -> onFontSelected(controlsFontField))),
-                                                        gridRow(label(string(UI_BUNDLE, I18N_MENU, COLON)),
+                                                        gridRow(label(UI_BUNDLE.get(I18N.MENU, COLON)),
                                                                 menuFontField,
                                                                 button(ELLIPSIS,
                                                                         _ -> onFontSelected(menuFontField)))
                                                 ), null, List.of(STYLE_GRID_PANE))
                                         ),
-                                        titledPane(string(UI_BUNDLE, I18N_DIALOGS),
+                                        titledPane(UI_BUNDLE.get(I18N.DIALOGS),
                                                 gridPane(List.of(
                                                         gridRow(dialogFontField,
                                                                 button(ELLIPSIS,
@@ -145,13 +132,13 @@ public final class SettingsDialog extends BaseDialog<ButtonType> {
                                         )
                                 )
                         ),
-                        tab(string(UI_BUNDLE, I18N_COLORS),
+                        tab(UI_BUNDLE.get(COLORS),
                                 gridPane(List.of(
-                                        gridRow(label(string(UI_BUNDLE, I18N_FIELD_NAME, COLON)),
+                                        gridRow(label(UI_BUNDLE.get(I18N.FIELD_NAME, COLON)),
                                                 fieldNameColorPicker),
-                                        gridRow(label(string(UI_BUNDLE, I18N_FIELD_VALUE, COLON)),
+                                        gridRow(label(UI_BUNDLE.get(I18N.FIELD_VALUE, COLON)),
                                                 fieldValueColorPicker),
-                                        gridRow(SKIP, label(string(UI_BUNDLE, I18N_IMPORT))),
+                                        gridRow(SKIP, label(UI_BUNDLE.get(I18N.IMPORT))),
                                         gridRow(label(string(ImportAction.ADD.toString(), COLON)),
                                                 actionAddColorPicker),
                                         gridRow(label(string(ImportAction.REPLACE.toString(), COLON)),

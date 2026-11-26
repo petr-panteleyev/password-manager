@@ -1,22 +1,21 @@
-/*
- Copyright © 2021-2024 Petr Panteleyev <petr@panteleyev.org>
- SPDX-License-Identifier: BSD-2-Clause
- */
+// Copyright (c) Petr Panteleyev
+// SPDX-License-Identifier: MIT
 package org.panteleyev.pwdmanager.bundles;
 
-import java.util.ListResourceBundle;
+import org.panteleyev.pwdmanager.model.RecordType;
+import org.panteleyev.util.StringBundle;
 
-public class RecordTypeBundle extends ListResourceBundle {
+public class RecordTypeBundle extends StringBundle {
     @Override
     protected Object[][] getContents() {
         return new Object[][]{
-                {"CAR", "Car"},
-                {"CREDIT_CARD", "Credit card"},
-                {"EMAIL", "E-Mail"},
-                {"EMPTY", "Empty"},
-                {"GLASSES", "Glasses"},
-                {"PASSPORT", "Passport"},
-                {"PASSWORD", "Password"}
+                {RecordType.CAR.name(), "Car"},
+                {RecordType.CREDIT_CARD.name(), "Credit card"},
+                {RecordType.EMAIL.name(), "E-Mail"},
+                {RecordType.EMPTY.name(), "Empty"},
+                {RecordType.GLASSES.name(), "Glasses"},
+                {RecordType.PASSPORT.name(), "Passport"},
+                {RecordType.PASSWORD.name(), "Password"}
         };
     }
 }

@@ -1,5 +1,5 @@
-// Copyright © 2021-2026 Petr Panteleyev
-// SPDX-License-Identifier: BSD-2-Clause
+// Copyright (c) Petr Panteleyev
+// SPDX-License-Identifier: MIT
 package org.panteleyev.pwdmanager.imprt;
 
 import javafx.collections.FXCollections;
@@ -12,6 +12,7 @@ import javafx.scene.control.TableView;
 import org.panteleyev.fx.BaseDialog;
 import org.panteleyev.fx.Controller;
 import org.panteleyev.fx.factories.TableFactory;
+import org.panteleyev.pwdmanager.bundles.I18N;
 import org.panteleyev.pwdmanager.model.ImportAction;
 import org.panteleyev.pwdmanager.model.ImportRecord;
 
@@ -27,18 +28,16 @@ import java.util.Optional;
 import static javafx.scene.control.ButtonType.CANCEL;
 import static javafx.scene.control.ButtonType.OK;
 import static org.panteleyev.fx.factories.MenuFactory.checkMenuItem;
-import static org.panteleyev.fx.factories.StringFactory.string;
 import static org.panteleyev.pwdmanager.Constants.UI_BUNDLE;
 import static org.panteleyev.pwdmanager.Shortcuts.SHORTCUT_P;
 import static org.panteleyev.pwdmanager.Styles.STYLE_ACTION_ADD;
 import static org.panteleyev.pwdmanager.Styles.STYLE_ACTION_DELETE;
 import static org.panteleyev.pwdmanager.Styles.STYLE_ACTION_REPLACE;
 import static org.panteleyev.pwdmanager.Styles.STYLE_ACTION_RESTORE;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_ACTION;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_IMPORT;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_SKIP;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_TITLE;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_UPDATED;
+import static org.panteleyev.pwdmanager.bundles.I18N.I18N_SKIP;
+import static org.panteleyev.pwdmanager.bundles.I18N.I18N_TITLE;
+import static org.panteleyev.pwdmanager.bundles.I18N.I18N_UPDATED;
+import static org.panteleyev.pwdmanager.bundles.I18N.IMPORT;
 import static org.panteleyev.pwdmanager.settings.Settings.settings;
 
 public final class ImportDialog extends BaseDialog<List<ImportRecord>> {
@@ -85,7 +84,7 @@ public final class ImportDialog extends BaseDialog<List<ImportRecord>> {
         super(owner, settings().getDialogCssFileUrl());
         this.importRecords.addAll(importRecords);
 
-        setTitle(UI_BUNDLE.getString(I18N_IMPORT));
+        setTitle(UI_BUNDLE.get(IMPORT));
         setResizable(true);
 
         setResultConverter(buttonType -> {
@@ -119,7 +118,7 @@ public final class ImportDialog extends BaseDialog<List<ImportRecord>> {
     }
 
     private ContextMenu createContextMenu() {
-        var toggleMenuItem = checkMenuItem(string(UI_BUNDLE, I18N_SKIP));
+        var toggleMenuItem = checkMenuItem(UI_BUNDLE.get(I18N_SKIP));
         toggleMenuItem.setAccelerator(SHORTCUT_P);
         toggleMenuItem.setOnAction(_ -> onToggleApproval());
         toggleMenuItem.disableProperty().bind(tableView.getSelectionModel().selectedItemProperty().isNull());
@@ -144,14 +143,14 @@ public final class ImportDialog extends BaseDialog<List<ImportRecord>> {
         tableView.setRowFactory(_ -> new ImportRow());
 
         var w = tableView.widthProperty().subtract(20);
-        var titleColumn = TableFactory.<ImportRecord>tableStringColumn(string(UI_BUNDLE, I18N_TITLE));
+        var titleColumn = TableFactory.<ImportRecord>tableStringColumn(UI_BUNDLE.get(I18N_TITLE));
         titleColumn.valueConverter(r -> r.cardToImport().name());
         titleColumn.widthBinding(w.multiply(0.35));
-        var modifiedColumn = TableFactory.<ImportRecord, Long>tableValueColumn(string(UI_BUNDLE, I18N_UPDATED));
+        var modifiedColumn = TableFactory.<ImportRecord, Long>tableValueColumn(UI_BUNDLE.get(I18N_UPDATED));
         modifiedColumn.setCellFactory(_ -> new TimestampCell());
         modifiedColumn.valueConverter(r -> r.cardToImport().modified());
         modifiedColumn.widthBinding(w.multiply(0.35));
-        var actionColumn = TableFactory.<ImportRecord, ImportAction>tableValueColumn(string(UI_BUNDLE, I18N_ACTION));
+        var actionColumn = TableFactory.<ImportRecord, ImportAction>tableValueColumn(UI_BUNDLE.get(I18N.ACTION));
         actionColumn.valueConverter(ImportRecord::getEffectiveAction);
         actionColumn.widthBinding(w.multiply(0.35));
 

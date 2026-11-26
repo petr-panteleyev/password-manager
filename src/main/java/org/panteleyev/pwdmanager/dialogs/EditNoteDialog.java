@@ -1,5 +1,5 @@
-// Copyright © 2017-2026 Petr Panteleyev
-// SPDX-License-Identifier: BSD-2-Clause
+// Copyright (c) Petr Panteleyev
+// SPDX-License-Identifier: MIT
 package org.panteleyev.pwdmanager.dialogs;
 
 import javafx.application.Platform;
@@ -18,11 +18,10 @@ import static java.util.Objects.requireNonNull;
 import static javafx.scene.control.ButtonType.OK;
 import static org.panteleyev.fx.factories.LabelFactory.label;
 import static org.panteleyev.fx.factories.StringFactory.COLON;
-import static org.panteleyev.fx.factories.StringFactory.string;
 import static org.panteleyev.fx.factories.TextFieldFactory.textField;
 import static org.panteleyev.pwdmanager.Constants.UI_BUNDLE;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_NOTE;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_TITLE;
+import static org.panteleyev.pwdmanager.bundles.I18N.I18N_NOTE;
+import static org.panteleyev.pwdmanager.bundles.I18N.I18N_TITLE;
 import static org.panteleyev.pwdmanager.dialogs.ValidationHelper.registerNotEmptyValidator;
 import static org.panteleyev.pwdmanager.settings.Settings.settings;
 
@@ -41,9 +40,9 @@ public final class EditNoteDialog extends BaseDialog<Note> {
     }
 
     private void initialize() {
-        setTitle(UI_BUNDLE.getString(I18N_NOTE));
+        setTitle(UI_BUNDLE.get(I18N_NOTE));
 
-        var box = new HBox(5, label(string(UI_BUNDLE, I18N_TITLE, COLON)), nameEdit);
+        var box = new HBox(5, label(UI_BUNDLE.get(I18N_TITLE, COLON)), nameEdit);
         box.setAlignment(Pos.CENTER_LEFT);
         box.setPadding(new Insets(0, 0, 5, 0));
 

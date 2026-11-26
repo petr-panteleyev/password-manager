@@ -1,5 +1,5 @@
-// Copyright © 2017-2026 Petr Panteleyev
-// SPDX-License-Identifier: BSD-2-Clause
+// Copyright (c) Petr Panteleyev
+// SPDX-License-Identifier: MIT
 package org.panteleyev.pwdmanager.dialogs;
 
 import javafx.collections.FXCollections;
@@ -18,14 +18,13 @@ import java.util.List;
 
 import static org.panteleyev.fx.factories.LabelFactory.label;
 import static org.panteleyev.fx.factories.StringFactory.COLON;
-import static org.panteleyev.fx.factories.StringFactory.string;
 import static org.panteleyev.fx.factories.grid.GridPaneFactory.gridPane;
 import static org.panteleyev.fx.factories.grid.GridRow.gridRow;
 import static org.panteleyev.pwdmanager.Constants.UI_BUNDLE;
 import static org.panteleyev.pwdmanager.Styles.STYLE_GRID_PANE;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_ICON;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_TITLE;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_TYPE;
+import static org.panteleyev.pwdmanager.bundles.I18N.I18N_ICON;
+import static org.panteleyev.pwdmanager.bundles.I18N.I18N_TITLE;
+import static org.panteleyev.pwdmanager.bundles.I18N.I18N_TYPE;
 import static org.panteleyev.pwdmanager.dialogs.ValidationHelper.registerNotEmptyValidator;
 import static org.panteleyev.pwdmanager.settings.Settings.settings;
 
@@ -35,7 +34,7 @@ abstract class RecordDialog extends BaseDialog<Card> {
     private final TextField nameEdit = new TextField();
     private final ComboBox<RecordType> typeList = new ComboBox<>();
     private final ComboBox<Picture> pictureList = new ComboBox<>();
-    private final Label typeLabel = label(string(UI_BUNDLE, I18N_TYPE, COLON));
+    private final Label typeLabel = label(UI_BUNDLE.get(I18N_TYPE, COLON));
 
     RecordDialog(Controller owner) {
         super(owner, settings().getDialogCssFileUrl());
@@ -46,9 +45,9 @@ abstract class RecordDialog extends BaseDialog<Card> {
 
         getDialogPane().setContent(gridPane(
                 List.of(
-                        gridRow(label(string(UI_BUNDLE, I18N_TITLE, COLON)), nameEdit),
+                        gridRow(label(UI_BUNDLE.get(I18N_TITLE, COLON)), nameEdit),
                         gridRow(typeLabel, typeList),
-                        gridRow(label(string(UI_BUNDLE, I18N_ICON, COLON)), pictureList)
+                        gridRow(label(UI_BUNDLE.get(I18N_ICON, COLON)), pictureList)
                 ), null, List.of(STYLE_GRID_PANE)
         ));
     }

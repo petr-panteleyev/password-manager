@@ -1,5 +1,5 @@
 #!/bin/sh
 
-# Copyright © 2026 Petr Panteleyev
-# SPDX-License-Identifier: BSD-2-Clause
+# Copyright (c) Petr Panteleyev
+# SPDX-License-Identifier: MIT
 mvn -DskipTests=true clean verify jpackage:jpackage

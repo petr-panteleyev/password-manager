@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Copyright © 2017-2026 Petr Panteleyev -->
-<!-- SPDX-License-Identifier: BSD-2-Clause -->
+<!-- Copyright (c) Petr Panteleyev -->
+<!-- SPDX-License-Identifier: MIT -->
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>org.panteleyev</groupId>
     <artifactId>password-manager</artifactId>
-    <version>26.11.1</version>
+    <version>26.11.2</version>
     <packaging>jar</packaging>
 
     <profiles>
@@ -102,6 +102,7 @@
         <javaFxVersion>27.0.1</javaFxVersion>
         <javaXmlVersion>1.0.0</javaXmlVersion>
         <javaCryptoVersion>1.0.0</javaCryptoVersion>
+        <javaUtilVersion>1.0.0</javaUtilVersion>
         <javaFxHelpersVersion>2.6.0</javaFxHelpersVersion>
         <javaFreeDesktopVersion>0.5.1</javaFreeDesktopVersion>
         <controlsFxVersion>11.2.2</controlsFxVersion>
@@ -156,6 +157,11 @@
             <groupId>org.panteleyev</groupId>
             <artifactId>org-panteleyev-crypto</artifactId>
             <version>${javaCryptoVersion}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.panteleyev</groupId>
+            <artifactId>org-panteleyev-util</artifactId>
+            <version>${javaUtilVersion}</version>
         </dependency>
         <dependency>
             <groupId>commons-codec</groupId>

@@ -1,14 +1,11 @@
-/*
- Copyright © 2021 Petr Panteleyev <petr@panteleyev.org>
- SPDX-License-Identifier: BSD-2-Clause
- */
+// Copyright (c) Petr Panteleyev
+// SPDX-License-Identifier: MIT
 package org.panteleyev.pwdmanager.model;
 
 import org.panteleyev.pwdmanager.bundles.ImportActionBundle;
+import org.panteleyev.util.StringBundle;
 
-import java.util.ResourceBundle;
-
-import static java.util.ResourceBundle.getBundle;
+import static org.panteleyev.util.StringBundle.getStringBundle;
 
 public enum ImportAction {
     SKIP,
@@ -17,10 +14,10 @@ public enum ImportAction {
     DELETE,
     RESTORE;
 
-    private static final ResourceBundle BUNDLE = getBundle(ImportActionBundle.class.getCanonicalName());
+    private static final StringBundle BUNDLE = getStringBundle(ImportActionBundle.class.getCanonicalName());
 
     @Override
     public String toString() {
-        return BUNDLE.getString(name());
+        return BUNDLE.get(this);
     }
 }

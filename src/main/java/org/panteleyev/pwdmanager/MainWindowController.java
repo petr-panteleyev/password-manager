@@ -1,5 +1,5 @@
-// Copyright © 2017-2026 Petr Panteleyev
-// SPDX-License-Identifier: BSD-2-Clause
+// Copyright (c) Petr Panteleyev
+// SPDX-License-Identifier: MIT
 package org.panteleyev.pwdmanager;
 
 import javafx.application.Platform;
@@ -28,6 +28,7 @@ import org.panteleyev.freedesktop.entry.DesktopEntryType;
 import org.panteleyev.freedesktop.menu.Category;
 import org.panteleyev.fx.Controller;
 import org.panteleyev.fx.FxAction;
+import org.panteleyev.pwdmanager.bundles.I18N;
 import org.panteleyev.pwdmanager.cells.RecordListCell;
 import org.panteleyev.pwdmanager.dialogs.AboutDialog;
 import org.panteleyev.pwdmanager.dialogs.CardDialog;
@@ -63,7 +64,6 @@ import static org.panteleyev.fx.factories.MenuFactory.menu;
 import static org.panteleyev.fx.factories.MenuFactory.menuBar;
 import static org.panteleyev.fx.factories.MenuFactory.menuItem;
 import static org.panteleyev.fx.factories.StringFactory.ELLIPSIS;
-import static org.panteleyev.fx.factories.StringFactory.string;
 import static org.panteleyev.fx.factories.TextFieldFactory.searchField;
 import static org.panteleyev.pwdmanager.Constants.APP_TITLE;
 import static org.panteleyev.pwdmanager.Constants.EXTENSION_FILTER;
@@ -78,40 +78,6 @@ import static org.panteleyev.pwdmanager.Shortcuts.SHORTCUT_N;
 import static org.panteleyev.pwdmanager.Shortcuts.SHORTCUT_O;
 import static org.panteleyev.pwdmanager.Shortcuts.SHORTCUT_T;
 import static org.panteleyev.pwdmanager.Shortcuts.SHORTCUT_V;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_CHANGE_PASSWORD;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_CONFIRMATION;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_COPY;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_CREATE_DESKTOP_ENTRY;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_DELETE;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_DELETE_FINALLY;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_EDIT;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_EDIT_BUTTON;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_ERROR;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_EXIT;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_EXPORT;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_FAVORITE;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_FILE;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_FILTER;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_HELP;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_HELP_ABOUT;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_IMPORT;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_NEW_CARD;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_NEW_FILE;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_NEW_NOTE;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_NOTHING_TO_IMPORT;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_OPEN;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_OPTIONS;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_PASTE;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_PURGE;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_RESTORE;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_SAVE;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_SHOW_DELETED;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_SURE_TO_DELETE;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_SURE_TO_FINALLY_DELETE;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_SURE_TO_PURGE;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_TOOLS;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_UNABLE_TO_READ_FILE;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_VIEW;
 import static org.panteleyev.pwdmanager.imprt.ImportUtil.calculateImport;
 import static org.panteleyev.pwdmanager.settings.Settings.settings;
 
@@ -134,29 +100,29 @@ public final class MainWindowController extends Controller {
     private String currentPassword;
 
     // Actions
-    private final FxAction newCardAction = fxAction(string(UI_BUNDLE, I18N_NEW_CARD, ELLIPSIS))
+    private final FxAction newCardAction = fxAction(UI_BUNDLE.get(I18N.NEW_CARD, ELLIPSIS))
             .onAction(_ -> onNewCard())
             .accelerator(SHORTCUT_N);
-    private final FxAction newNoteAction = fxAction(string(UI_BUNDLE, I18N_NEW_NOTE, ELLIPSIS))
+    private final FxAction newNoteAction = fxAction(UI_BUNDLE.get(I18N.NEW_NOTE, ELLIPSIS))
             .onAction(_ -> onNewNote())
             .accelerator(SHORTCUT_T);
-    private final FxAction editCardAction = fxAction(string(UI_BUNDLE, I18N_EDIT_BUTTON, ELLIPSIS))
+    private final FxAction editCardAction = fxAction(UI_BUNDLE.get(I18N.EDIT_BUTTON, ELLIPSIS))
             .onAction(_ -> onEditCard())
             .accelerator(SHORTCUT_E)
             .disable(true);
-    private final FxAction deleteCardAction = fxAction(string(UI_BUNDLE, I18N_DELETE))
+    private final FxAction deleteCardAction = fxAction(UI_BUNDLE.get(I18N.DELETE))
             .onAction(_ -> onDeleteRecord())
             .accelerator(SHIFT_DELETE)
             .disable(true);
-    private final FxAction restoreCardAction = fxAction(string(UI_BUNDLE, I18N_RESTORE))
+    private final FxAction restoreCardAction = fxAction(UI_BUNDLE.get(I18N.RESTORE))
             .onAction(_ -> onRestoreRecord())
             .visible(false);
-    private final FxAction favoriteAction = fxAction(string(UI_BUNDLE, I18N_FAVORITE))
+    private final FxAction favoriteAction = fxAction(UI_BUNDLE.get(I18N.FAVORITE))
             .onAction(_ -> onFavorite())
             .accelerator(SHORTCUT_I)
             .disable(true)
             .selected(false);
-    private final FxAction pasteAction = fxAction(string(UI_BUNDLE, I18N_PASTE))
+    private final FxAction pasteAction = fxAction(UI_BUNDLE.get(I18N.PASTE))
             .onAction(_ -> onCardPaste())
             .accelerator(SHORTCUT_V)
             .disable(true);
@@ -191,20 +157,20 @@ public final class MainWindowController extends Controller {
 
     public static Alert newConfirmationAlert(String message) {
         var alert = new Alert(Alert.AlertType.CONFIRMATION, message, ButtonType.YES, ButtonType.NO);
-        alert.setTitle(string(UI_BUNDLE, I18N_CONFIRMATION));
-        alert.setHeaderText(string(UI_BUNDLE, I18N_CONFIRMATION));
+        alert.setTitle(UI_BUNDLE.get(I18N.CONFIRMATION));
+        alert.setHeaderText(UI_BUNDLE.get(I18N.CONFIRMATION));
         return alert;
     }
 
     private MenuBar createMainMenu() {
         // Edit
-        var filterMenuItem = menuItem(string(UI_BUNDLE, I18N_FILTER), _ -> onFilter());
+        var filterMenuItem = menuItem(UI_BUNDLE.get(I18N.FILTER), _ -> onFilter());
         filterMenuItem.setAccelerator(SHORTCUT_F);
-        var copyMenuItem = menuItem(string(UI_BUNDLE, I18N_COPY), _ -> onCardCopy());
+        var copyMenuItem = menuItem(UI_BUNDLE.get(I18N.COPY), _ -> onCardCopy());
         copyMenuItem.setAccelerator(SHORTCUT_C);
 
         var editMenu = menu(
-                string(UI_BUNDLE, I18N_EDIT),
+                UI_BUNDLE.get(I18N.EDIT),
                 editCardAction.createMenuItem(),
                 new SeparatorMenuItem(),
                 newCardAction.createMenuItem(),
@@ -221,43 +187,43 @@ public final class MainWindowController extends Controller {
                 restoreCardAction.createMenuItem()
         );
 
-        var showDeletedItemsMenuItem = checkMenuItem(string(UI_BUNDLE, I18N_SHOW_DELETED));
+        var showDeletedItemsMenuItem = checkMenuItem(UI_BUNDLE.get(I18N.SHOW_DELETED));
         showDeletedItemsMenuItem.setSelected(false);
         showDeletedItemsMenuItem.selectedProperty().bindBidirectional(searchService.showDeletedRecordsProperty());
 
         // File
-        var newFileMenuItem = menuItem(string(UI_BUNDLE, I18N_NEW_FILE), _ -> onNewFile());
-        var openFileMenuItem = menuItem(string(UI_BUNDLE, I18N_OPEN), _ -> onOpenFile());
+        var newFileMenuItem = menuItem(UI_BUNDLE.get(I18N.NEW_FILE), _ -> onNewFile());
+        var openFileMenuItem = menuItem(UI_BUNDLE.get(I18N.OPEN), _ -> onOpenFile());
         openFileMenuItem.setAccelerator(SHORTCUT_O);
-        var exitMenuItem = menuItem(string(UI_BUNDLE, I18N_EXIT), _ -> onExit());
+        var exitMenuItem = menuItem(UI_BUNDLE.get(I18N.EXIT), _ -> onExit());
         // Tools
-        var importMenuItem = menuItem(string(UI_BUNDLE, I18N_IMPORT, ELLIPSIS), _ -> onImportFile());
+        var importMenuItem = menuItem(UI_BUNDLE.get(I18N.IMPORT, ELLIPSIS), _ -> onImportFile());
         importMenuItem.disableProperty().bind(currentFile.isNull());
-        var exportMenuItem = menuItem(string(UI_BUNDLE, I18N_EXPORT, ELLIPSIS), _ -> onExportFile());
+        var exportMenuItem = menuItem(UI_BUNDLE.get(I18N.EXPORT, ELLIPSIS), _ -> onExportFile());
         exportMenuItem.disableProperty().bind(currentFile.isNull());
-        var purgeMenuItem = menuItem(string(UI_BUNDLE, I18N_PURGE, ELLIPSIS), _ -> onPurge());
+        var purgeMenuItem = menuItem(UI_BUNDLE.get(I18N.PURGE, ELLIPSIS), _ -> onPurge());
         purgeMenuItem.disableProperty().bind(currentFile.isNull());
-        var changePasswordMenuItem = menuItem(string(UI_BUNDLE, I18N_CHANGE_PASSWORD, ELLIPSIS),
+        var changePasswordMenuItem = menuItem(UI_BUNDLE.get(I18N.CHANGE_PASSWORD, ELLIPSIS),
                 _ -> onChangePassword());
         changePasswordMenuItem.disableProperty().bind(currentFile.isNull());
-        var optionsMenuItem = menuItem(string(UI_BUNDLE, I18N_OPTIONS, ELLIPSIS), _ -> onOptions());
+        var optionsMenuItem = menuItem(UI_BUNDLE.get(I18N.OPTIONS, ELLIPSIS), _ -> onOptions());
         optionsMenuItem.setAccelerator(SHORTCUT_ALT_S);
-        var desktopEntryMenuItem = menuItem(string(UI_BUNDLE, I18N_CREATE_DESKTOP_ENTRY),
+        var desktopEntryMenuItem = menuItem(UI_BUNDLE.get(I18N.CREATE_DESKTOP_ENTRY),
                 _ -> onCreateDesktopEntry());
         // Help
-        var aboutMenuItem = menuItem(string(UI_BUNDLE, I18N_HELP_ABOUT, ELLIPSIS), _ -> onAbout());
+        var aboutMenuItem = menuItem(UI_BUNDLE.get(I18N.HELP_ABOUT, ELLIPSIS), _ -> onAbout());
 
         var menuBar = menuBar(
-                menu(string(UI_BUNDLE, I18N_FILE),
+                menu(UI_BUNDLE.get(I18N.FILE),
                         newFileMenuItem,
                         openFileMenuItem,
                         new SeparatorMenuItem(),
                         exitMenuItem),
                 // Edit
                 editMenu,
-                menu(string(UI_BUNDLE, I18N_VIEW), showDeletedItemsMenuItem),
+                menu(UI_BUNDLE.get(I18N.VIEW), showDeletedItemsMenuItem),
                 // Tools
-                menu(string(UI_BUNDLE, I18N_TOOLS),
+                menu(UI_BUNDLE.get(I18N.TOOLS),
                         importMenuItem,
                         exportMenuItem,
                         new SeparatorMenuItem(),
@@ -270,7 +236,7 @@ public final class MainWindowController extends Controller {
                         isLinux() ? desktopEntryMenuItem : null
                 ),
                 // Help
-                menu(string(UI_BUNDLE, I18N_HELP), aboutMenuItem)
+                menu(UI_BUNDLE.get(I18N.HELP), aboutMenuItem)
         );
         menuBar.getMenus().forEach(menu -> menu.disableProperty().bind(getStage().focusedProperty().not()));
 
@@ -310,7 +276,7 @@ public final class MainWindowController extends Controller {
                 deleteCardAction.createMenuItem(),
                 restoreCardAction.createMenuItem(),
                 new SeparatorMenuItem(),
-                menuItem(string(UI_BUNDLE, I18N_COPY), _ -> onCardCopy()),
+                menuItem(UI_BUNDLE.get(I18N.COPY), _ -> onCardCopy()),
                 pasteAction.createMenuItem()
         );
     }
@@ -327,7 +293,7 @@ public final class MainWindowController extends Controller {
     }
 
     private void onImportFile() {
-        var file = fileChooser(string(UI_BUNDLE, I18N_OPEN), List.of(EXTENSION_FILTER))
+        var file = fileChooser(UI_BUNDLE.get(I18N.OPEN), List.of(EXTENSION_FILTER))
                 .showOpenDialog(getStage());
         if (file == null || !file.exists()) return;
 
@@ -337,7 +303,7 @@ public final class MainWindowController extends Controller {
 
                 var importRecords = calculateImport(recordList, list);
                 if (importRecords.isEmpty()) {
-                    new Alert(Alert.AlertType.INFORMATION, string(UI_BUNDLE, I18N_NOTHING_TO_IMPORT), ButtonType.OK)
+                    new Alert(Alert.AlertType.INFORMATION, UI_BUNDLE.get(I18N.NOTHING_TO_IMPORT), ButtonType.OK)
                             .showAndWait();
                 } else {
                     new ImportDialog(this, importRecords).showAndWait().ifPresent(records -> {
@@ -356,7 +322,7 @@ public final class MainWindowController extends Controller {
                 LOGGER.log(Level.SEVERE, "Exception while importing file " + file.getAbsolutePath(), ex);
                 Platform.runLater(() -> {
                     var alert = new Alert(Alert.AlertType.ERROR);
-                    alert.setTitle(string(UI_BUNDLE, I18N_ERROR));
+                    alert.setTitle(UI_BUNDLE.get(I18N.ERROR));
                     alert.setHeaderText("Unable to import file");
                     alert.setContentText(ex.getUserMessage());
                     alert.showAndWait();
@@ -366,7 +332,7 @@ public final class MainWindowController extends Controller {
     }
 
     private void onExportFile() {
-        var file = fileChooser(string(UI_BUNDLE, I18N_SAVE), List.of(EXTENSION_FILTER))
+        var file = fileChooser(UI_BUNDLE.get(I18N.SAVE), List.of(EXTENSION_FILTER))
                 .showSaveDialog(getStage());
         if (file == null) return;
 
@@ -384,10 +350,7 @@ public final class MainWindowController extends Controller {
 
     private void onDeleteRecord() {
         getSelectedItem().ifPresent((WalletRecord item) -> {
-            var messagePattern = string(
-                    UI_BUNDLE, item.active() ?
-                            I18N_SURE_TO_DELETE : I18N_SURE_TO_FINALLY_DELETE
-            );
+            var messagePattern = UI_BUNDLE.get(item.active() ? I18N.SURE_TO_DELETE : I18N.SURE_TO_FINALLY_DELETE);
 
             newConfirmationAlert(String.format(messagePattern, item.name())).showAndWait()
                     .filter(x -> x.equals(ButtonType.YES))
@@ -445,7 +408,7 @@ public final class MainWindowController extends Controller {
 
         if (item != null) {
             editCardAction.disable(!item.active());
-            deleteCardAction.text(string(UI_BUNDLE, item.active() ? I18N_DELETE : I18N_DELETE_FINALLY))
+            deleteCardAction.text(UI_BUNDLE.get(item.active() ? I18N.DELETE : I18N.DELETE_FINALLY))
                     .disable(false);
             restoreCardAction.visible(!item.active());
             favoriteAction.disable(false).selected(item.favorite());
@@ -554,7 +517,7 @@ public final class MainWindowController extends Controller {
     }
 
     private void onNewFile() {
-        var file = fileChooser(string(UI_BUNDLE, I18N_NEW_FILE), List.of(EXTENSION_FILTER))
+        var file = fileChooser(UI_BUNDLE.get(I18N.NEW_FILE), List.of(EXTENSION_FILTER))
                 .showSaveDialog(getStage());
         if (file != null) {
             new PasswordDialog(this, file, true).showAndWait().ifPresent(password -> {
@@ -571,7 +534,7 @@ public final class MainWindowController extends Controller {
     }
 
     private void onOpenFile() {
-        var file = fileChooser(string(UI_BUNDLE, I18N_OPEN), List.of(EXTENSION_FILTER))
+        var file = fileChooser(UI_BUNDLE.get(I18N.OPEN), List.of(EXTENSION_FILTER))
                 .showOpenDialog(getStage());
         if (file != null) {
             loadDocument(file, true);
@@ -594,8 +557,8 @@ public final class MainWindowController extends Controller {
         } catch (FileServiceException ex) {
             var path = file.getAbsolutePath();
             var alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle(string(UI_BUNDLE, I18N_ERROR));
-            alert.setHeaderText(string(UI_BUNDLE, I18N_UNABLE_TO_READ_FILE, ": ") + path);
+            alert.setTitle(UI_BUNDLE.get(I18N.ERROR));
+            alert.setHeaderText(UI_BUNDLE.get(I18N.UNABLE_TO_READ_FILE, ": ") + path);
             alert.setContentText(ex.getUserMessage());
             alert.showAndWait();
             LOGGER.log(Level.SEVERE, "Exception while reading file " + path, ex);
@@ -627,7 +590,7 @@ public final class MainWindowController extends Controller {
             LOGGER.log(Level.SEVERE, "Exception while writing file " + file.getAbsolutePath(), ex);
             Platform.runLater(() -> {
                 var alert = new Alert(Alert.AlertType.ERROR);
-                alert.setTitle(string(UI_BUNDLE, I18N_ERROR));
+                alert.setTitle(UI_BUNDLE.get(I18N.ERROR));
                 alert.setHeaderText("Unable to save file");
                 alert.setContentText(ex.getUserMessage());
                 alert.showAndWait();
@@ -653,7 +616,7 @@ public final class MainWindowController extends Controller {
     }
 
     private void onPurge() {
-        newConfirmationAlert(string(UI_BUNDLE, I18N_SURE_TO_PURGE)).showAndWait()
+        newConfirmationAlert(UI_BUNDLE.get(I18N.SURE_TO_PURGE)).showAndWait()
                 .filter(x -> x.equals(ButtonType.YES))
                 .ifPresent(_ -> {
                     recordList.removeIf(card -> !card.active());

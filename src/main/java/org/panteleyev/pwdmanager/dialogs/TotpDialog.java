@@ -1,5 +1,5 @@
-// Copyright © 2026 Petr Panteleyev
-// SPDX-License-Identifier: BSD-2-Clause
+// Copyright (c) Petr Panteleyev
+// SPDX-License-Identifier: MIT
 package org.panteleyev.pwdmanager.dialogs;
 
 import javafx.application.Platform;
@@ -24,13 +24,12 @@ import static javafx.event.ActionEvent.ACTION;
 import static org.panteleyev.fx.factories.ButtonFactory.button;
 import static org.panteleyev.fx.factories.ButtonFactory.buttonType;
 import static org.panteleyev.fx.factories.LabelFactory.label;
-import static org.panteleyev.fx.factories.StringFactory.string;
 import static org.panteleyev.fx.factories.grid.GridPaneFactory.gridPane;
 import static org.panteleyev.fx.factories.grid.GridRow.gridRow;
 import static org.panteleyev.pwdmanager.Constants.UI_BUNDLE;
 import static org.panteleyev.pwdmanager.Styles.STYLE_GRID_PANE;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_CLOSE;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_COPY;
+import static org.panteleyev.pwdmanager.bundles.I18N.CLOSE;
+import static org.panteleyev.pwdmanager.bundles.I18N.COPY;
 import static org.panteleyev.pwdmanager.settings.Settings.settings;
 
 public class TotpDialog extends BaseDialog<Void> {
@@ -63,10 +62,10 @@ public class TotpDialog extends BaseDialog<Void> {
 
         getDialogPane().setContent(grid);
 
-        var copyButtonType = buttonType(string(UI_BUNDLE, I18N_COPY), ButtonBar.ButtonData.LEFT);
+        var copyButtonType = buttonType(UI_BUNDLE.get(COPY), ButtonBar.ButtonData.LEFT);
         getDialogPane().getButtonTypes().addAll(ButtonType.CLOSE);
         getButton(copyButtonType).ifPresent(b -> b.addEventFilter(ACTION, this::copyCode));
-        getButton(ButtonType.CLOSE).ifPresent(b -> b.setText(string(UI_BUNDLE, I18N_CLOSE)));
+        getButton(ButtonType.CLOSE).ifPresent(b -> b.setText(UI_BUNDLE.get(CLOSE)));
 
         generate();
         timer.scheduleAtFixedRate(new TimerTask() {

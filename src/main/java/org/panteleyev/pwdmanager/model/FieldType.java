@@ -1,12 +1,11 @@
-// Copyright © 2017-2026 Petr Panteleyev
-// SPDX-License-Identifier: BSD-2-Clause
+// Copyright (c) Petr Panteleyev
+// SPDX-License-Identifier: MIT
 package org.panteleyev.pwdmanager.model;
 
 import org.panteleyev.pwdmanager.bundles.FieldTypeBundle;
+import org.panteleyev.util.StringBundle;
 
-import java.util.ResourceBundle;
-
-import static java.util.ResourceBundle.getBundle;
+import static org.panteleyev.util.StringBundle.getStringBundle;
 
 public enum FieldType {
     STRING,
@@ -23,7 +22,7 @@ public enum FieldType {
     EXPIRATION_MONTH,
     TOTP_CODE(true);
 
-    private static final ResourceBundle BUNDLE = getBundle(FieldTypeBundle.class.getCanonicalName());
+    private static final StringBundle BUNDLE = getStringBundle(FieldTypeBundle.class.getCanonicalName());
 
     private final boolean masked;
 
@@ -37,7 +36,7 @@ public enum FieldType {
 
     @Override
     public String toString() {
-        return BUNDLE.getString(name());
+        return BUNDLE.get(this);
     }
 
     public boolean isMasked() {

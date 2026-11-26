@@ -1,195 +1,104 @@
-// Copyright © 2021-2026 Petr Panteleyev
-// SPDX-License-Identifier: BSD-2-Clause
+// Copyright (c) Petr Panteleyev
+// SPDX-License-Identifier: MIT
 package org.panteleyev.pwdmanager.bundles;
 
-import java.util.ListResourceBundle;
-
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_FIELDS;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_ACTION;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_ADD;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_BACKGROUND;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_CANCEL_BUTTON;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_CARD;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_CARD_NUMBER;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_CARD_PROVIDER;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_CARD_TYPE;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_CAR_BODY;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_CHANGE_PASSWORD;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_CLOSE;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_COLORS;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_CONFIRMATION;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_CONTROLS;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_COPY;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_CREATE_DESKTOP_ENTRY;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_DELETE;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_DELETED;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_DELETE_FINALLY;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_DIALOGS;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_DIGITS;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_DOWN;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_EDIT;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_EDIT_BUTTON;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_ENGINE;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_ERROR;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_EXIT;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_EXPIRATION_DATE;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_EXPORT;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_FAVORITE;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_FIELD_NAME;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_FIELD_VALUE;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_FILE;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_FILTER;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_FONTS;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_FOREGROUND;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_GENERATE;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_HELP;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_HELP_ABOUT;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_ICON;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_IMPORT;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_ISSUED;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_ISSUER;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_LENGTH;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_LOGIN;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_LOWER_CASE;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_MENU;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_NAME_ON_CARD;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_NEW_CARD;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_NEW_FIELD;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_NEW_FILE;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_NEW_NOTE;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_NOTE;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_NOTES;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_NOTHING_TO_IMPORT;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_NUMBER;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_OPEN;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_OPTIONS;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_PASSPORT;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_PASSWORD;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_PASSWORDS;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_PASTE;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_PHONE_NUMBER;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_PLATE;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_PROPERTIES;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_PURGE;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_REGISTRATION;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_REPEAT;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_RESTORE;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_SAVE;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_SHOW_DELETED;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_SKIP;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_SURE_TO_DELETE;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_SURE_TO_DELETE_FIELD;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_SURE_TO_FINALLY_DELETE;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_SURE_TO_PURGE;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_SYMBOLS;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_SYSTEM;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_TEXT;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_TITLE;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_TITLE_1;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_TOOLS;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_TYPE;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_UNABLE_TO_READ_FILE;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_UP;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_UPDATED;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_UPPER_CASE;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_VALID_UNTIL;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_VIEW;
+import org.panteleyev.util.StringBundle;
 
 @SuppressWarnings("unused")
-public class UiBundle_ru_RU extends ListResourceBundle {
+public class UiBundle_ru_RU extends StringBundle {
     @Override
     protected Object[][] getContents() {
         return new Object[][]{
-                {I18N_ACTION, "Действие"},
-                {I18N_ADD, "Добавить"},
-                {I18N_BACKGROUND, "Фон"},
-                {I18N_CANCEL_BUTTON, "Отмена"},
-                {I18N_CAR_BODY, "Кузов"},
-                {I18N_CARD, "Карточка"},
-                {I18N_CARD_NUMBER, "Номер карты"},
-                {I18N_CARD_PROVIDER, "Кто выпустил"},
-                {I18N_CARD_TYPE, "Тип карты"},
-                {I18N_CHANGE_PASSWORD, "Изменить пароль"},
-                {I18N_CLOSE, "Закрыть"},
-                {I18N_COLORS, "Цвета"},
-                {I18N_CONFIRMATION, "Подтверждение"},
-                {I18N_CONTROLS, "Элементы управления"},
-                {I18N_COPY, "Копировать"},
-                {I18N_DELETE, "Удалить"},
-                {I18N_DELETE_FINALLY, "Удалить окончательно"},
-                {I18N_DELETED, "Удаленное"},
-                {I18N_DIALOGS, "Диалоги"},
-                {I18N_DIGITS, "Цифры"},
-                {I18N_DOWN, "Вниз"},
-                {I18N_EDIT, "Правка"},
-                {I18N_EDIT_BUTTON, "Изменить"},
-                {I18N_ENGINE, "Двигатель"},
-                {I18N_ERROR, "Ошибка"},
-                {I18N_EXIT, "Выйти"},
-                {I18N_EXPIRATION_DATE, "Срок окончания"},
-                {I18N_EXPORT, "Экспорт"},
-                {I18N_FAVORITE, "Избранное"},
-                {I18N_FIELD_NAME, "Название поля"},
-                {I18N_FIELD_VALUE, "Значение поля"},
-                {I18N_FIELDS, "Поля"},
-                {I18N_FILE, "Файл"},
-                {I18N_FILTER, "Фильтр"},
-                {I18N_FONTS, "Шрифты"},
-                {I18N_FOREGROUND, "Цвет"},
-                {I18N_GENERATE, "Сгенерировать"},
-                {I18N_HELP, "Справка"},
-                {I18N_HELP_ABOUT, "О программе"},
-                {I18N_ICON, "Значок"},
-                {I18N_IMPORT, "Импорт"},
-                {I18N_ISSUED, "Когда выдан"},
-                {I18N_ISSUER, "Кем выдан"},
-                {I18N_LENGTH, "Длина"},
-                {I18N_LOGIN, "Логин"},
-                {I18N_LOWER_CASE, "Маленькие буквы"},
-                {I18N_MENU, "Меню"},
-                {I18N_NAME_ON_CARD, "Имя на карте"},
-                {I18N_NEW_CARD, "Создать карточку"},
-                {I18N_NEW_FIELD, "Новое поле"},
-                {I18N_NEW_FILE, "Создать"},
-                {I18N_NEW_NOTE, "Создать заметку"},
-                {I18N_NOTE, "Заметка"},
-                {I18N_NOTES, "Заметки"},
-                {I18N_NOTHING_TO_IMPORT, "Нет записей для импорта"},
-                {I18N_NUMBER, "Номер"},
-                {I18N_OPEN, "Открыть"},
-                {I18N_OPTIONS, "Настройки"},
-                {I18N_PASSPORT, "Паспорт"},
-                {I18N_PASSWORD, "Пароль"},
-                {I18N_PASSWORDS, "Пароли"},
-                {I18N_PASTE, "Вставить"},
-                {I18N_PHONE_NUMBER, "Номер телефона"},
-                {I18N_PLATE, "Номер"},
-                {I18N_PROPERTIES, "Свойства"},
-                {I18N_PURGE, "Очистить"},
-                {I18N_REGISTRATION, "Регистрация"},
-                {I18N_REPEAT, "Повторить"},
-                {I18N_RESTORE, "Восстановить"},
-                {I18N_SAVE, "Сохранить"},
-                {I18N_SHOW_DELETED, "Показывать удаленные"},
-                {I18N_SKIP, "Пропустить"},
-                {I18N_SYMBOLS, "Символы"},
-                {I18N_SYSTEM, "Система"},
-                {I18N_TEXT, "Текст"},
-                {I18N_TITLE, "Заголовок"},
-                {I18N_TITLE_1, "Название"},
-                {I18N_TOOLS, "Инструменты"},
-                {I18N_TYPE, "Тип"},
-                {I18N_UNABLE_TO_READ_FILE, "Невозможно прочитать файл"},
-                {I18N_UP, "Вверх"},
-                {I18N_UPDATED, "Обновлено"},
-                {I18N_UPPER_CASE, "Большие буквы"},
-                {I18N_VALID_UNTIL, "Годен до"},
-                {I18N_VIEW, "Вид"},
-                {I18N_CREATE_DESKTOP_ENTRY, "Создать ярлык приложения"},
-                {I18N_SURE_TO_DELETE, "Уверены, что хотите удалить \"%s\"?"},
-                {I18N_SURE_TO_FINALLY_DELETE, "Уверены, что хотите окончательно удалить \"%s\"?"},
-                {I18N_SURE_TO_PURGE, "Уверены, что хотите очистить все удалённые карточки?"},
-                {I18N_SURE_TO_DELETE_FIELD, "Уверены, что хотите удалить поле \"%s\"?"}
+                {I18N.ACTION.name(), "Действие"},
+                {I18N.ADD.name(), "Добавить"},
+                {I18N.BACKGROUND.name(), "Фон"},
+                {"button.Cancel", "Отмена"},
+                {I18N.CAR_BODY.name(), "Кузов"},
+                {I18N.CARD.name(), "Карточка"},
+                {I18N.CARD_NUMBER.name(), "Номер карты"},
+                {I18N.CARD_PROVIDER.name(), "Кто выпустил"},
+                {I18N.CARD_TYPE.name(), "Тип карты"},
+                {I18N.CHANGE_PASSWORD.name(), "Изменить пароль"},
+                {I18N.CLOSE.name(), "Закрыть"},
+                {I18N.COLORS.name(), "Цвета"},
+                {I18N.CONFIRMATION.name(), "Подтверждение"},
+                {I18N.CONTROLS.name(), "Элементы управления"},
+                {I18N.COPY.name(), "Копировать"},
+                {I18N.DELETE.name(), "Удалить"},
+                {I18N.DELETE_FINALLY.name(), "Удалить окончательно"},
+                {I18N.I18N_DELETED.name(), "Удаленное"},
+                {I18N.DIALOGS.name(), "Диалоги"},
+                {I18N.DIGITS.name(), "Цифры"},
+                {I18N.DOWN.name(), "Вниз"},
+                {I18N.EDIT.name(), "Правка"},
+                {I18N.EDIT_BUTTON.name(), "Изменить"},
+                {I18N.I18N_ENGINE.name(), "Двигатель"},
+                {I18N.ERROR.name(), "Ошибка"},
+                {I18N.EXIT.name(), "Выйти"},
+                {I18N.EXPIRATION_DATE.name(), "Срок окончания"},
+                {I18N.EXPORT.name(), "Экспорт"},
+                {I18N.FAVORITE.name(), "Избранное"},
+                {I18N.FIELD_NAME.name(), "Название поля"},
+                {I18N.FIELD_VALUE.name(), "Значение поля"},
+                {I18N.I18N_FIELDS.name(), "Поля"},
+                {I18N.FILE.name(), "Файл"},
+                {I18N.FILTER.name(), "Фильтр"},
+                {I18N.FONTS.name(), "Шрифты"},
+                {I18N.I18N_FOREGROUND.name(), "Цвет"},
+                {I18N.I18N_GENERATE.name(), "Сгенерировать"},
+                {I18N.HELP.name(), "Справка"},
+                {I18N.HELP_ABOUT.name(), "О программе"},
+                {I18N.I18N_ICON.name(), "Значок"},
+                {I18N.IMPORT.name(), "Импорт"},
+                {I18N.ISSUED.name(), "Когда выдан"},
+                {I18N.ISSUER.name(), "Кем выдан"},
+                {I18N.LENGTH.name(), "Длина"},
+                {I18N.I18N_LOGIN.name(), "Логин"},
+                {I18N.LOWER_CASE.name(), "Маленькие буквы"},
+                {I18N.MENU.name(), "Меню"},
+                {I18N.NAME_ON_CARD.name(), "Имя на карте"},
+                {I18N.NEW_CARD.name(), "Создать карточку"},
+                {I18N.I18N_NEW_FIELD.name(), "Новое поле"},
+                {I18N.NEW_FILE.name(), "Создать"},
+                {I18N.NEW_NOTE.name(), "Создать заметку"},
+                {I18N.I18N_NOTE.name(), "Заметка"},
+                {I18N.I18N_NOTES.name(), "Заметки"},
+                {I18N.NOTHING_TO_IMPORT.name(), "Нет записей для импорта"},
+                {I18N.I18N_NUMBER.name(), "Номер"},
+                {I18N.OPEN.name(), "Открыть"},
+                {I18N.OPTIONS.name(), "Настройки"},
+                {I18N.I18N_PASSPORT.name(), "Паспорт"},
+                {I18N.I18N_PASSWORD.name(), "Пароль"},
+                {I18N.PASSWORDS.name(), "Пароли"},
+                {I18N.PASTE.name(), "Вставить"},
+                {I18N.I18N_PHONE_NUMBER.name(), "Номер телефона"},
+                {I18N.I18N_PLATE.name(), "Номер"},
+                {I18N.I18N_PROPERTIES.name(), "Свойства"},
+                {I18N.PURGE.name(), "Очистить"},
+                {I18N.I18N_REGISTRATION.name(), "Регистрация"},
+                {I18N.I18N_REPEAT.name(), "Повторить"},
+                {I18N.RESTORE.name(), "Восстановить"},
+                {I18N.SAVE.name(), "Сохранить"},
+                {I18N.SHOW_DELETED.name(), "Показывать удаленные"},
+                {I18N.I18N_SKIP.name(), "Пропустить"},
+                {I18N.SYMBOLS.name(), "Символы"},
+                {I18N.I18N_SYSTEM.name(), "Система"},
+                {I18N.TEXT.name(), "Текст"},
+                {I18N.I18N_TITLE.name(), "Заголовок"},
+                {I18N.I18N_TITLE_1.name(), "Название"},
+                {I18N.TOOLS.name(), "Инструменты"},
+                {I18N.I18N_TYPE.name(), "Тип"},
+                {I18N.UNABLE_TO_READ_FILE.name(), "Невозможно прочитать файл"},
+                {I18N.I18N_UP.name(), "Вверх"},
+                {I18N.I18N_UPDATED.name(), "Обновлено"},
+                {I18N.UPPER_CASE.name(), "Большие буквы"},
+                {I18N.I18N_VALID_UNTIL.name(), "Годен до"},
+                {I18N.VIEW.name(), "Вид"},
+                {I18N.CREATE_DESKTOP_ENTRY.name(), "Создать ярлык приложения"},
+                {I18N.SURE_TO_DELETE.name(), "Уверены.name(), что хотите удалить \"%s\"?"},
+                {I18N.SURE_TO_FINALLY_DELETE.name(), "Уверены.name(), что хотите окончательно удалить \"%s\"?"},
+                {I18N.SURE_TO_PURGE.name(), "Уверены.name(), что хотите очистить все удалённые карточки?"},
+                {I18N.I18N_SURE_TO_DELETE_FIELD.name(), "Уверены.name(), что хотите удалить поле \"%s\"?"}
         };
     }
 }

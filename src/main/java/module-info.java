@@ -1,5 +1,5 @@
-// Copyright © 2017-2026 Petr Panteleyev
-// SPDX-License-Identifier: BSD-2-Clause
+// Copyright © Petr Panteleyev
+// SPDX-License-Identifier: MIT
 open module password.manager {
     requires java.xml;
     requires java.logging;
@@ -14,6 +14,7 @@ open module password.manager {
     requires org.panteleyev.xml;
     requires org.panteleyev.fx;
     requires org.panteleyev.freedesktop;
+    requires org.panteleyev.util;
 
     requires org.controlsfx.controls;
 }

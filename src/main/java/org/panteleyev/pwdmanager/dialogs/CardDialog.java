@@ -1,19 +1,17 @@
-// Copyright © 2017-2025 Petr Panteleyev
-// SPDX-License-Identifier: BSD-2-Clause
+// Copyright (c) Petr Panteleyev
+// SPDX-License-Identifier: MIT
 package org.panteleyev.pwdmanager.dialogs;
 
 import javafx.application.Platform;
 import org.panteleyev.fx.Controller;
+import org.panteleyev.pwdmanager.bundles.I18N;
 import org.panteleyev.pwdmanager.model.Card;
 import org.panteleyev.pwdmanager.model.RecordType;
 
 import static java.util.Objects.requireNonNull;
 import static javafx.scene.control.ButtonType.OK;
 import static org.panteleyev.fx.factories.StringFactory.COLON;
-import static org.panteleyev.fx.factories.StringFactory.string;
 import static org.panteleyev.pwdmanager.Constants.UI_BUNDLE;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_CARD;
-import static org.panteleyev.pwdmanager.bundles.Internationalization.I18N_TYPE;
 
 public final class CardDialog extends RecordDialog {
     private final RecordType defaultType;
@@ -25,11 +23,11 @@ public final class CardDialog extends RecordDialog {
     }
 
     private void initialize() {
-        setTitle(string(UI_BUNDLE, I18N_CARD));
+        setTitle(UI_BUNDLE.get(I18N.CARD));
         createDefaultButtons(UI_BUNDLE);
 
         initLists();
-        setTypeLabelText(string(UI_BUNDLE, I18N_TYPE, COLON));
+        setTypeLabelText(UI_BUNDLE.get(I18N.I18N_TYPE, COLON));
 
         getNameEdit().setText("");
         getTypeList().getSelectionModel().select(defaultType);
