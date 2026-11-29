@@ -40,7 +40,7 @@ On these platfors ```target/dist``` directory will contain an installation packa
 mvn -DskipTests=true clean verify jpackage:jpackage assembly:single
 ```
 
-```target``` directory will contain tarboll named as `password-manager-${project.version}-linux-x86_64.tar.gz` with the
+```target``` directory will contain an archive `password-manager-${project.version}-linux-x86_64.tar.gz` with the 
 folowing structure:
 
 ```text

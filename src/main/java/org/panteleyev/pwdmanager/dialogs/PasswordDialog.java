@@ -10,6 +10,7 @@ import org.controlsfx.validation.ValidationSupport;
 import org.controlsfx.validation.Validator;
 import org.panteleyev.fx.BaseDialog;
 import org.panteleyev.fx.Controller;
+import org.panteleyev.pwdmanager.bundles.I18N;
 
 import java.io.File;
 import java.util.List;
@@ -23,9 +24,6 @@ import static org.panteleyev.fx.factories.grid.GridPaneFactory.gridPane;
 import static org.panteleyev.fx.factories.grid.GridRow.gridRow;
 import static org.panteleyev.pwdmanager.Constants.UI_BUNDLE;
 import static org.panteleyev.pwdmanager.Styles.STYLE_GRID_PANE;
-import static org.panteleyev.pwdmanager.bundles.I18N.FILE;
-import static org.panteleyev.pwdmanager.bundles.I18N.I18N_PASSWORD;
-import static org.panteleyev.pwdmanager.bundles.I18N.I18N_REPEAT;
 import static org.panteleyev.pwdmanager.settings.Settings.settings;
 
 public final class PasswordDialog extends BaseDialog<String> {
@@ -37,15 +35,15 @@ public final class PasswordDialog extends BaseDialog<String> {
     public PasswordDialog(Controller owner, File file, boolean change) {
         super(owner, settings().getDialogCssFileUrl());
 
-        setTitle(UI_BUNDLE.get(I18N_PASSWORD));
+        setTitle(UI_BUNDLE.get(I18N.PASSWORD));
 
         passwordEdit.setPrefColumnCount(32);
 
         getDialogPane().setContent(gridPane(
                 List.of(
-                        gridRow(label(UI_BUNDLE.get(FILE, COLON)), label(file.getAbsolutePath())),
-                        gridRow(label(UI_BUNDLE.get(I18N_PASSWORD, COLON)), passwordEdit),
-                        change ? gridRow(label(UI_BUNDLE.get(I18N_REPEAT, COLON)), passwordEdit2) : gridRow()
+                        gridRow(label(UI_BUNDLE.get(I18N.FILE, COLON)), label(file.getAbsolutePath())),
+                        gridRow(label(UI_BUNDLE.get(I18N.PASSWORD, COLON)), passwordEdit),
+                        change ? gridRow(label(UI_BUNDLE.get(I18N.REPEAT, COLON)), passwordEdit2) : gridRow()
                 ),
                 null, List.of(STYLE_GRID_PANE)));
 

@@ -7,6 +7,7 @@ import javafx.scene.control.TextField;
 import org.controlsfx.validation.ValidationSupport;
 import org.panteleyev.fx.BaseDialog;
 import org.panteleyev.fx.Controller;
+import org.panteleyev.pwdmanager.bundles.I18N;
 import org.panteleyev.pwdmanager.model.Note;
 
 import java.util.List;
@@ -19,8 +20,6 @@ import static org.panteleyev.fx.factories.grid.GridPaneFactory.gridPane;
 import static org.panteleyev.fx.factories.grid.GridRow.gridRow;
 import static org.panteleyev.pwdmanager.Constants.UI_BUNDLE;
 import static org.panteleyev.pwdmanager.Styles.STYLE_GRID_PANE;
-import static org.panteleyev.pwdmanager.bundles.I18N.I18N_NOTE;
-import static org.panteleyev.pwdmanager.bundles.I18N.I18N_TITLE;
 import static org.panteleyev.pwdmanager.dialogs.ValidationHelper.registerNotEmptyValidator;
 import static org.panteleyev.pwdmanager.settings.Settings.settings;
 
@@ -32,10 +31,10 @@ public final class NoteDialog extends BaseDialog<Note> {
     public NoteDialog(Controller owner) {
         super(owner, settings().getDialogCssFileUrl());
 
-        setTitle(UI_BUNDLE.get(I18N_NOTE));
+        setTitle(UI_BUNDLE.get(I18N.NOTE));
 
         getDialogPane().setContent(gridPane(
-                List.of(gridRow(label(UI_BUNDLE.get(I18N_TITLE, COLON)), nameEdit)),
+                List.of(gridRow(label(UI_BUNDLE.get(I18N.TITLE, COLON)), nameEdit)),
                 null, List.of(STYLE_GRID_PANE)
         ));
         createDefaultButtons(UI_BUNDLE);

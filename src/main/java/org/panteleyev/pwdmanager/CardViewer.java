@@ -15,8 +15,6 @@ import javafx.scene.control.SeparatorMenuItem;
 import javafx.scene.control.Tab;
 import javafx.scene.control.TabPane;
 import javafx.scene.control.TextArea;
-import javafx.scene.input.Clipboard;
-import javafx.scene.input.ClipboardContent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
@@ -42,9 +40,9 @@ import static org.panteleyev.pwdmanager.Styles.STYLE_CARD_CONTENT_TITLE;
 import static org.panteleyev.pwdmanager.Styles.STYLE_FIELD_NAME;
 import static org.panteleyev.pwdmanager.Styles.STYLE_FIELD_VALUE;
 import static org.panteleyev.pwdmanager.Styles.STYLE_GRID_PANE;
-import static org.panteleyev.pwdmanager.bundles.I18N.I18N_NOTES;
 import static org.panteleyev.pwdmanager.model.Picture.SMALL_IMAGE_SIZE;
 import static org.panteleyev.pwdmanager.model.Picture.imageView;
+import static org.panteleyev.pwdmanager.service.ClipboardService.clipboard;
 
 final class CardViewer extends BorderPane {
     private static final double LEFT_WIDTH = 40.0;
@@ -145,7 +143,7 @@ final class CardViewer extends BorderPane {
             noteArea.setText(note);
         }
 
-        noteTab.setText(UI_BUNDLE.get(I18N_NOTES));
+        noteTab.setText(UI_BUNDLE.get(I18N.NOTES));
         tabPane.getSelectionModel().selectFirst();
     }
 
@@ -162,12 +160,8 @@ final class CardViewer extends BorderPane {
     }
 
     private void onHyperlinkClick(FieldType type, String url) {
-        var effective = switch (type) {
-            case FieldType.EMAIL -> "mailto:" + url;
-            default -> url;
-        };
-
-        showDocument(effective);
+        url = type == FieldType.EMAIL ? "mailto:" + url : url;
+        showDocument(url);
     }
 
     private void onContentViewDoubleClick(FieldWrapper field, Labeled label) {
@@ -196,17 +190,13 @@ final class CardViewer extends BorderPane {
     }
 
     private void onCopy(Field field) {
-        var cb = Clipboard.getSystemClipboard();
-        var content = new ClipboardContent();
-
         var value = field.getValueAsString();
         if (field.type() == FieldType.CREDIT_CARD_NUMBER) {
             // remove all spaces from credit card number
             value = value.replace(" ", "");
         }
 
-        content.putString(value);
-        cb.setContent(content);
+        clipboard().putString(value, field.type().isMasked());
     }
 
     private void onTotp(Field field) {

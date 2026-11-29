@@ -50,15 +50,6 @@ import static org.panteleyev.pwdmanager.Shortcuts.SHORTCUT_G;
 import static org.panteleyev.pwdmanager.Shortcuts.SHORTCUT_N;
 import static org.panteleyev.pwdmanager.Shortcuts.SHORTCUT_U;
 import static org.panteleyev.pwdmanager.Styles.STYLE_GRID_PANE;
-import static org.panteleyev.pwdmanager.bundles.I18N.CARD;
-import static org.panteleyev.pwdmanager.bundles.I18N.I18N_FIELDS;
-import static org.panteleyev.pwdmanager.bundles.I18N.I18N_GENERATE;
-import static org.panteleyev.pwdmanager.bundles.I18N.I18N_ICON;
-import static org.panteleyev.pwdmanager.bundles.I18N.I18N_NEW_FIELD;
-import static org.panteleyev.pwdmanager.bundles.I18N.I18N_NOTES;
-import static org.panteleyev.pwdmanager.bundles.I18N.I18N_PROPERTIES;
-import static org.panteleyev.pwdmanager.bundles.I18N.I18N_SURE_TO_DELETE_FIELD;
-import static org.panteleyev.pwdmanager.bundles.I18N.I18N_TITLE;
 import static org.panteleyev.pwdmanager.settings.Settings.settings;
 
 public final class EditCardDialog extends BaseDialog<Card> {
@@ -80,13 +71,13 @@ public final class EditCardDialog extends BaseDialog<Card> {
                         .toList()
         );
 
-        setTitle(UI_BUNDLE.get(CARD));
+        setTitle(UI_BUNDLE.get(I18N.CARD));
 
         cardContentView.getColumns().setAll(
                 createEditorColumns()
         );
 
-        generateMenuItem = menuItem(UI_BUNDLE.get(I18N_GENERATE), _ -> onGeneratePassword());
+        generateMenuItem = menuItem(UI_BUNDLE.get(I18N.GENERATE), _ -> onGeneratePassword());
         generateMenuItem.setAccelerator(SHORTCUT_G);
 
         var contextMenu = createContextMenu();
@@ -104,8 +95,8 @@ public final class EditCardDialog extends BaseDialog<Card> {
 
         var optionsPane = gridPane(
                 List.of(
-                        gridRow(label(UI_BUNDLE.get(I18N_TITLE, COLON)), cardNameEdit),
-                        gridRow(label(UI_BUNDLE.get(I18N_ICON, COLON)), pictureList)
+                        gridRow(label(UI_BUNDLE.get(I18N.TITLE, COLON)), cardNameEdit),
+                        gridRow(label(UI_BUNDLE.get(I18N.ICON, COLON)), pictureList)
                 ),
                 null, List.of(STYLE_GRID_PANE));
         optionsPane.setPadding(new Insets(5, 5, 5, 5));
@@ -114,9 +105,9 @@ public final class EditCardDialog extends BaseDialog<Card> {
         var noteEditor = new TextArea();
 
         var tabPane = new TabPane(
-                tab(UI_BUNDLE.get(I18N_FIELDS), pane),
-                tab(UI_BUNDLE.get(I18N_NOTES), noteEditor),
-                tab(UI_BUNDLE.get(I18N_PROPERTIES), optionsPane));
+                tab(UI_BUNDLE.get(I18N.FIELDS), pane),
+                tab(UI_BUNDLE.get(I18N.NOTES), noteEditor),
+                tab(UI_BUNDLE.get(I18N.PROPERTIES), optionsPane));
 
         getDialogPane().setContent(tabPane);
         createDefaultButtons(UI_BUNDLE);
@@ -154,7 +145,7 @@ public final class EditCardDialog extends BaseDialog<Card> {
         addFieldMenuItem.setAccelerator(SHORTCUT_N);
         var deleteFieldMenuItem = menuItem(UI_BUNDLE.get(I18N.DELETE), _ -> onDeleteField());
         deleteFieldMenuItem.setAccelerator(DELETE);
-        var fieldUpMenuItem = menuItem(UI_BUNDLE.get(I18N.I18N_UP), _ -> onFieldUp());
+        var fieldUpMenuItem = menuItem(UI_BUNDLE.get(I18N.UP), _ -> onFieldUp());
         fieldUpMenuItem.setAccelerator(SHORTCUT_U);
         var fieldDownMenuItem = menuItem(UI_BUNDLE.get(I18N.DOWN), _ -> onFieldDown());
         fieldDownMenuItem.setAccelerator(SHORTCUT_D);
@@ -217,14 +208,14 @@ public final class EditCardDialog extends BaseDialog<Card> {
     }
 
     private void onNewField() {
-        var f = new EditableField(FieldType.STRING, UI_BUNDLE.get(I18N_NEW_FIELD), "");
+        var f = new EditableField(FieldType.STRING, UI_BUNDLE.get(I18N.NEW_FIELD), "");
         editableFields.add(f);
         cardContentView.getSelectionModel().select(f);
     }
 
     private void onDeleteField() {
         getSelectedField().ifPresent(sel -> {
-            var message = String.format(UI_BUNDLE.get(I18N_SURE_TO_DELETE_FIELD), sel.getName());
+            var message = String.format(UI_BUNDLE.get(I18N.SURE_TO_DELETE_FIELD), sel.getName());
             newConfirmationAlert(message).showAndWait()
                     .filter(x -> x == ButtonType.YES)
                     .ifPresent(_ -> editableFields.remove(sel));

@@ -9,7 +9,6 @@ import javax.xml.namespace.QName;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.Map;
-import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 
 import static java.util.Objects.requireNonNull;
@@ -18,7 +17,9 @@ final class GeneralSettings {
     private static final QName ROOT = new QName("settings");
 
     enum Setting {
-        CURRENT_FILE("currentFile", "");
+        CURRENT_FILE("currentFile", ""),
+        CLEAR_CLIBOARD_FOR_UNMASKED("clearClipboardForUmmasked", false),
+        CLEAR_CLIPBOARD_SECONDS("clearClipboardSeconds", 30);
 
         private final String elementName;
         private final Object defaultValue;
@@ -65,11 +66,10 @@ final class GeneralSettings {
 
                 for (var key : Setting.values()) {
                     event.ifStartElement(key.getElementName(), _ -> {
-                        Optional<?> value = Optional.empty();
-                        if (key.getDefaultValue() instanceof String) {
-                            value = reader.getElementText();
+                        var value = reader.getElementValue(key.getDefaultValue());
+                        if (value != null) {
+                            settings.put(key, value);
                         }
-                        value.ifPresent(x -> settings.put(key, x));
                     });
                 }
             }

@@ -34,10 +34,6 @@ import static org.panteleyev.pwdmanager.Styles.STYLE_ACTION_ADD;
 import static org.panteleyev.pwdmanager.Styles.STYLE_ACTION_DELETE;
 import static org.panteleyev.pwdmanager.Styles.STYLE_ACTION_REPLACE;
 import static org.panteleyev.pwdmanager.Styles.STYLE_ACTION_RESTORE;
-import static org.panteleyev.pwdmanager.bundles.I18N.I18N_SKIP;
-import static org.panteleyev.pwdmanager.bundles.I18N.I18N_TITLE;
-import static org.panteleyev.pwdmanager.bundles.I18N.I18N_UPDATED;
-import static org.panteleyev.pwdmanager.bundles.I18N.IMPORT;
 import static org.panteleyev.pwdmanager.settings.Settings.settings;
 
 public final class ImportDialog extends BaseDialog<List<ImportRecord>> {
@@ -84,7 +80,7 @@ public final class ImportDialog extends BaseDialog<List<ImportRecord>> {
         super(owner, settings().getDialogCssFileUrl());
         this.importRecords.addAll(importRecords);
 
-        setTitle(UI_BUNDLE.get(IMPORT));
+        setTitle(UI_BUNDLE.get(I18N.IMPORT));
         setResizable(true);
 
         setResultConverter(buttonType -> {
@@ -118,7 +114,7 @@ public final class ImportDialog extends BaseDialog<List<ImportRecord>> {
     }
 
     private ContextMenu createContextMenu() {
-        var toggleMenuItem = checkMenuItem(UI_BUNDLE.get(I18N_SKIP));
+        var toggleMenuItem = checkMenuItem(UI_BUNDLE.get(I18N.SKIP));
         toggleMenuItem.setAccelerator(SHORTCUT_P);
         toggleMenuItem.setOnAction(_ -> onToggleApproval());
         toggleMenuItem.disableProperty().bind(tableView.getSelectionModel().selectedItemProperty().isNull());
@@ -143,10 +139,10 @@ public final class ImportDialog extends BaseDialog<List<ImportRecord>> {
         tableView.setRowFactory(_ -> new ImportRow());
 
         var w = tableView.widthProperty().subtract(20);
-        var titleColumn = TableFactory.<ImportRecord>tableStringColumn(UI_BUNDLE.get(I18N_TITLE));
+        var titleColumn = TableFactory.<ImportRecord>tableStringColumn(UI_BUNDLE.get(I18N.TITLE));
         titleColumn.valueConverter(r -> r.cardToImport().name());
         titleColumn.widthBinding(w.multiply(0.35));
-        var modifiedColumn = TableFactory.<ImportRecord, Long>tableValueColumn(UI_BUNDLE.get(I18N_UPDATED));
+        var modifiedColumn = TableFactory.<ImportRecord, Long>tableValueColumn(UI_BUNDLE.get(I18N.UPDATED));
         modifiedColumn.setCellFactory(_ -> new TimestampCell());
         modifiedColumn.valueConverter(r -> r.cardToImport().modified());
         modifiedColumn.widthBinding(w.multiply(0.35));

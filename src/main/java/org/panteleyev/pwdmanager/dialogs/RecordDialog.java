@@ -9,6 +9,7 @@ import javafx.scene.control.TextField;
 import org.controlsfx.validation.ValidationSupport;
 import org.panteleyev.fx.BaseDialog;
 import org.panteleyev.fx.Controller;
+import org.panteleyev.pwdmanager.bundles.I18N;
 import org.panteleyev.pwdmanager.cells.CardTypeListCell;
 import org.panteleyev.pwdmanager.model.Card;
 import org.panteleyev.pwdmanager.model.Picture;
@@ -22,9 +23,6 @@ import static org.panteleyev.fx.factories.grid.GridPaneFactory.gridPane;
 import static org.panteleyev.fx.factories.grid.GridRow.gridRow;
 import static org.panteleyev.pwdmanager.Constants.UI_BUNDLE;
 import static org.panteleyev.pwdmanager.Styles.STYLE_GRID_PANE;
-import static org.panteleyev.pwdmanager.bundles.I18N.I18N_ICON;
-import static org.panteleyev.pwdmanager.bundles.I18N.I18N_TITLE;
-import static org.panteleyev.pwdmanager.bundles.I18N.I18N_TYPE;
 import static org.panteleyev.pwdmanager.dialogs.ValidationHelper.registerNotEmptyValidator;
 import static org.panteleyev.pwdmanager.settings.Settings.settings;
 
@@ -34,7 +32,7 @@ abstract class RecordDialog extends BaseDialog<Card> {
     private final TextField nameEdit = new TextField();
     private final ComboBox<RecordType> typeList = new ComboBox<>();
     private final ComboBox<Picture> pictureList = new ComboBox<>();
-    private final Label typeLabel = label(UI_BUNDLE.get(I18N_TYPE, COLON));
+    private final Label typeLabel = label(UI_BUNDLE.get(I18N.TYPE, COLON));
 
     RecordDialog(Controller owner) {
         super(owner, settings().getDialogCssFileUrl());
@@ -45,9 +43,9 @@ abstract class RecordDialog extends BaseDialog<Card> {
 
         getDialogPane().setContent(gridPane(
                 List.of(
-                        gridRow(label(UI_BUNDLE.get(I18N_TITLE, COLON)), nameEdit),
+                        gridRow(label(UI_BUNDLE.get(I18N.TITLE, COLON)), nameEdit),
                         gridRow(typeLabel, typeList),
-                        gridRow(label(UI_BUNDLE.get(I18N_ICON, COLON)), pictureList)
+                        gridRow(label(UI_BUNDLE.get(I18N.ICON, COLON)), pictureList)
                 ), null, List.of(STYLE_GRID_PANE)
         ));
     }

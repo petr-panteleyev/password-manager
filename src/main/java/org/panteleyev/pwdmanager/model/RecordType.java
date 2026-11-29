@@ -22,19 +22,19 @@ public enum RecordType {
             new Field(FieldType.EXPIRATION_MONTH, UI_BUNDLE.get(I18N.EXPIRATION_DATE), LocalDate.now()),
             new Field(FieldType.PIN, "PIN", ""),
             new Field(FieldType.STRING, UI_BUNDLE.get(I18N.NAME_ON_CARD), ""),
-            new Field(FieldType.STRING, UI_BUNDLE.get(I18N.I18N_PHONE_NUMBER), ""),
+            new Field(FieldType.STRING, UI_BUNDLE.get(I18N.PHONE_NUMBER), ""),
             new Field(FieldType.HIDDEN, "CVC#", ""),
-            new Field(FieldType.STRING, UI_BUNDLE.get(I18N.I18N_LOGIN), ""),
-            new Field(FieldType.LONG_PASSWORD, UI_BUNDLE.get(I18N.I18N_PASSWORD), "")
+            new Field(FieldType.STRING, UI_BUNDLE.get(I18N.LOGIN), ""),
+            new Field(FieldType.LONG_PASSWORD, UI_BUNDLE.get(I18N.PASSWORD), "")
     )),
     CAR(Picture.AUTO, List.of(
-            new Field(FieldType.STRING, UI_BUNDLE.get(I18N.I18N_TITLE_1), ""),
+            new Field(FieldType.STRING, UI_BUNDLE.get(I18N.TITLE_1), ""),
             new Field(FieldType.STRING, "VIN", ""),
-            new Field(FieldType.STRING, UI_BUNDLE.get(I18N.I18N_PASSPORT), ""),
-            new Field(FieldType.STRING, UI_BUNDLE.get(I18N.I18N_REGISTRATION), ""),
-            new Field(FieldType.STRING, UI_BUNDLE.get(I18N.I18N_ENGINE), ""),
+            new Field(FieldType.STRING, UI_BUNDLE.get(I18N.PASSPORT), ""),
+            new Field(FieldType.STRING, UI_BUNDLE.get(I18N.REGISTRATION), ""),
+            new Field(FieldType.STRING, UI_BUNDLE.get(I18N.ENGINE), ""),
             new Field(FieldType.STRING, UI_BUNDLE.get(I18N.CAR_BODY), ""),
-            new Field(FieldType.STRING, UI_BUNDLE.get(I18N.I18N_PLATE), "")
+            new Field(FieldType.STRING, UI_BUNDLE.get(I18N.PLATE), "")
     )),
     GLASSES(Picture.GLASSES, List.of(
             new Field(FieldType.STRING, "Right (O.D.) SPH", ""),
@@ -49,26 +49,26 @@ public enum RecordType {
             new Field(FieldType.STRING, "Other Information", "")
     )),
     PASSPORT(Picture.PASSPORT, List.of(
-            new Field(FieldType.STRING, UI_BUNDLE.get(I18N.I18N_TITLE_1), ""),
-            new Field(FieldType.STRING, UI_BUNDLE.get(I18N.I18N_NUMBER), ""),
+            new Field(FieldType.STRING, UI_BUNDLE.get(I18N.TITLE_1), ""),
+            new Field(FieldType.STRING, UI_BUNDLE.get(I18N.NUMBER), ""),
             new Field(FieldType.STRING, UI_BUNDLE.get(I18N.ISSUED), ""),
-            new Field(FieldType.STRING, UI_BUNDLE.get(I18N.I18N_VALID_UNTIL), ""),
+            new Field(FieldType.STRING, UI_BUNDLE.get(I18N.VALID_UNTIL), ""),
             new Field(FieldType.STRING, UI_BUNDLE.get(I18N.ISSUER), "")
     )),
     EMAIL(Picture.EMAIL, List.of(
-            new Field(FieldType.STRING, UI_BUNDLE.get(I18N.I18N_SYSTEM), ""),
+            new Field(FieldType.STRING, UI_BUNDLE.get(I18N.SYSTEM), ""),
             new Field(FieldType.EMAIL, "E-Mail", ""),
-            new Field(FieldType.STRING, UI_BUNDLE.get(I18N.I18N_LOGIN), ""),
-            new Field(FieldType.LONG_PASSWORD, UI_BUNDLE.get(I18N.I18N_PASSWORD), ""),
+            new Field(FieldType.STRING, UI_BUNDLE.get(I18N.LOGIN), ""),
+            new Field(FieldType.LONG_PASSWORD, UI_BUNDLE.get(I18N.PASSWORD), ""),
             new Field(FieldType.STRING, "IMAP", ""),
             new Field(FieldType.STRING, "IMAP Port", ""),
             new Field(FieldType.STRING, "SMTP", ""),
             new Field(FieldType.STRING, "SMTP Port", "")
     )),
     PASSWORD(Picture.GENERIC, List.of(
-            new Field(FieldType.STRING, UI_BUNDLE.get(I18N.I18N_SYSTEM), ""),
-            new Field(FieldType.STRING, UI_BUNDLE.get(I18N.I18N_LOGIN), ""),
-            new Field(FieldType.LONG_PASSWORD, UI_BUNDLE.get(I18N.I18N_PASSWORD), ""),
+            new Field(FieldType.STRING, UI_BUNDLE.get(I18N.SYSTEM), ""),
+            new Field(FieldType.STRING, UI_BUNDLE.get(I18N.LOGIN), ""),
+            new Field(FieldType.LONG_PASSWORD, UI_BUNDLE.get(I18N.PASSWORD), ""),
             new Field(FieldType.LINK, "URL", "")
     ));
 

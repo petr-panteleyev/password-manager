@@ -27,7 +27,7 @@ public final class CardDialog extends RecordDialog {
         createDefaultButtons(UI_BUNDLE);
 
         initLists();
-        setTypeLabelText(UI_BUNDLE.get(I18N.I18N_TYPE, COLON));
+        setTypeLabelText(UI_BUNDLE.get(I18N.TYPE, COLON));
 
         getNameEdit().setText("");
         getTypeList().getSelectionModel().select(defaultType);

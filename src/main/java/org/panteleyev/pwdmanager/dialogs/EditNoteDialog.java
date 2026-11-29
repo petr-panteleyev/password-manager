@@ -12,6 +12,7 @@ import javafx.scene.layout.HBox;
 import org.controlsfx.validation.ValidationSupport;
 import org.panteleyev.fx.BaseDialog;
 import org.panteleyev.fx.Controller;
+import org.panteleyev.pwdmanager.bundles.I18N;
 import org.panteleyev.pwdmanager.model.Note;
 
 import static java.util.Objects.requireNonNull;
@@ -20,8 +21,6 @@ import static org.panteleyev.fx.factories.LabelFactory.label;
 import static org.panteleyev.fx.factories.StringFactory.COLON;
 import static org.panteleyev.fx.factories.TextFieldFactory.textField;
 import static org.panteleyev.pwdmanager.Constants.UI_BUNDLE;
-import static org.panteleyev.pwdmanager.bundles.I18N.I18N_NOTE;
-import static org.panteleyev.pwdmanager.bundles.I18N.I18N_TITLE;
 import static org.panteleyev.pwdmanager.dialogs.ValidationHelper.registerNotEmptyValidator;
 import static org.panteleyev.pwdmanager.settings.Settings.settings;
 
@@ -40,9 +39,9 @@ public final class EditNoteDialog extends BaseDialog<Note> {
     }
 
     private void initialize() {
-        setTitle(UI_BUNDLE.get(I18N_NOTE));
+        setTitle(UI_BUNDLE.get(I18N.NOTE));
 
-        var box = new HBox(5, label(UI_BUNDLE.get(I18N_TITLE, COLON)), nameEdit);
+        var box = new HBox(5, label(UI_BUNDLE.get(I18N.TITLE, COLON)), nameEdit);
         box.setAlignment(Pos.CENTER_LEFT);
         box.setPadding(new Insets(0, 0, 5, 0));
 

@@ -7,6 +7,8 @@
 Desktop application to store passwords, credit card numbers and other sensitive information.
 The application uses 256-bit AES encryption.
 
+Localizations: [Russian](https://www.panteleyev.ru/projects/password-manager/) and English
+
 ![Screenshot](docs/main-window.png)
 
 ## Security Considerations
@@ -100,9 +102,16 @@ with such device this option can be used as an emergency.
 
 ![TOTP](docs/totp.png)
 
+## Clipboard
+
+If field value or TOTP code is copied to the system clipboard then clipboard is cleared after specified period of 
+time. By default only masked field values are cleared however there is a setting to clear any value.
+
+All types of values are removed from clipboard upon exiting the application regardless of setting.
+
+![Security](docs/options-security.png)
+
 ## Binary Distributions
 
 There are intentionally no binary distributions. The sole purpose of this project is to have a trusted application
 built from source.
-
-If you prefer pre-made binaries there are many much more feature rich applications out there.

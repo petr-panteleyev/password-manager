@@ -7,6 +7,7 @@ import javafx.event.EventHandler;
 import javafx.geometry.Insets;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.CheckBox;
+import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.ColorPicker;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TabPane;
@@ -30,6 +31,7 @@ import static org.panteleyev.fx.Controller.SKIP;
 import static org.panteleyev.fx.factories.BoxFactory.hBox;
 import static org.panteleyev.fx.factories.BoxFactory.vBox;
 import static org.panteleyev.fx.factories.ButtonFactory.button;
+import static org.panteleyev.fx.factories.CheckBoxFactory.checkBox;
 import static org.panteleyev.fx.factories.LabelFactory.label;
 import static org.panteleyev.fx.factories.StringFactory.COLON;
 import static org.panteleyev.fx.factories.StringFactory.ELLIPSIS;
@@ -37,24 +39,28 @@ import static org.panteleyev.fx.factories.StringFactory.string;
 import static org.panteleyev.fx.factories.TabFactory.tab;
 import static org.panteleyev.fx.factories.TextFieldFactory.textField;
 import static org.panteleyev.fx.factories.TitledPaneFactory.titledPane;
+import static org.panteleyev.fx.factories.grid.GridCell.gridCell;
 import static org.panteleyev.fx.factories.grid.GridPaneFactory.gridPane;
 import static org.panteleyev.fx.factories.grid.GridRow.gridRow;
 import static org.panteleyev.pwdmanager.Constants.UI_BUNDLE;
 import static org.panteleyev.pwdmanager.Styles.BIG_SPACING;
 import static org.panteleyev.pwdmanager.Styles.SMALL_SPACING;
 import static org.panteleyev.pwdmanager.Styles.STYLE_GRID_PANE;
-import static org.panteleyev.pwdmanager.bundles.I18N.COLORS;
-import static org.panteleyev.pwdmanager.bundles.I18N.OPTIONS;
 import static org.panteleyev.pwdmanager.settings.Settings.settings;
 
 public final class SettingsDialog extends BaseDialog<ButtonType> {
     private final ComboBox<FieldType> typeComboBox = new ComboBox<>();
 
-    private final CheckBox digitsCheckBox = new CheckBox(UI_BUNDLE.get(I18N.DIGITS));
-    private final CheckBox upperCaseCheckBox = new CheckBox(UI_BUNDLE.get(I18N.UPPER_CASE));
-    private final CheckBox lowerCaseCheckBox = new CheckBox(UI_BUNDLE.get(I18N.LOWER_CASE));
-    private final CheckBox symbolsCheckBox = new CheckBox(UI_BUNDLE.get(I18N.SYMBOLS));
+    private final CheckBox digitsCheckBox = checkBox(UI_BUNDLE.get(I18N.DIGITS));
+    private final CheckBox upperCaseCheckBox = checkBox(UI_BUNDLE.get(I18N.UPPER_CASE));
+    private final CheckBox lowerCaseCheckBox = checkBox(UI_BUNDLE.get(I18N.LOWER_CASE));
+    private final CheckBox symbolsCheckBox = checkBox(UI_BUNDLE.get(I18N.SYMBOLS));
     private final ComboBox<Integer> lengthComboBox = new ComboBox<>();
+
+    // Clipboard
+    private final CheckBox clearNotMaskedValuesCheckBox = checkBox(UI_BUNDLE.get(I18N.CLEAR_NOT_MASKED_DATA));
+    private final ChoiceBox<Integer> clearClipboardSecondsBox =
+            new ChoiceBox<>(observableArrayList(5, 10, 15, 20, 25, 30));
 
     // Font text fields
     private final TextField controlsFontField = textField(20);
@@ -72,7 +78,7 @@ public final class SettingsDialog extends BaseDialog<ButtonType> {
 
     public SettingsDialog(Controller owner) {
         super(owner, settings().getDialogCssFileUrl());
-        setTitle(UI_BUNDLE.get(OPTIONS));
+        setTitle(UI_BUNDLE.get(I18N.OPTIONS));
 
         controlsFontField.setEditable(false);
         menuFontField.setEditable(false);
@@ -99,6 +105,9 @@ public final class SettingsDialog extends BaseDialog<ButtonType> {
         symbolsCheckBox.setOnAction(updatePasswordOptionsCopy);
         lengthComboBox.setOnAction(updatePasswordOptionsCopy);
 
+        clearClipboardSecondsBox.getSelectionModel().select((Integer) settings().getClearClipboardSeconds());
+        clearNotMaskedValuesCheckBox.setSelected(settings().getClearClipboardForUnmasked());
+
         var vBox = vBox(BIG_SPACING,
                 hBox(SMALL_SPACING, typeComboBox),
                 hBox(SMALL_SPACING, upperCaseCheckBox, lowerCaseCheckBox, digitsCheckBox, symbolsCheckBox),
@@ -108,6 +117,20 @@ public final class SettingsDialog extends BaseDialog<ButtonType> {
 
         getDialogPane().setContent(
                 new TabPane(
+                        tab(UI_BUNDLE.get(I18N.SECURITY),
+                                vBox(10,
+                                        titledPane(UI_BUNDLE.get(I18N.CLIPBOARD),
+                                                gridPane(List.of(
+                                                        gridRow(
+                                                                label(UI_BUNDLE.get(I18N.CLEAR_IN)),
+                                                                clearClipboardSecondsBox,
+                                                                label(UI_BUNDLE.get(I18N.SEC))
+                                                        ),
+                                                        gridRow(gridCell(clearNotMaskedValuesCheckBox, 3, 1))
+                                                ), null, List.of(STYLE_GRID_PANE))
+                                        )
+                                )
+                        ),
                         tab(UI_BUNDLE.get(I18N.PASSWORDS), vBox),
                         tab(UI_BUNDLE.get(I18N.FONTS),
                                 vBox(10,
@@ -132,7 +155,7 @@ public final class SettingsDialog extends BaseDialog<ButtonType> {
                                         )
                                 )
                         ),
-                        tab(UI_BUNDLE.get(COLORS),
+                        tab(UI_BUNDLE.get(I18N.COLORS),
                                 gridPane(List.of(
                                         gridRow(label(UI_BUNDLE.get(I18N.FIELD_NAME, COLON)),
                                                 fieldNameColorPicker),
@@ -169,6 +192,10 @@ public final class SettingsDialog extends BaseDialog<ButtonType> {
                     settings.setColor(ColorName.ACTION_RESTORE, actionRestoreColorPicker.getValue());
 
                     settings.setPasswordOptions(passwordOptionsCopy);
+                    settings.setClearClipboardSeconds(clearClipboardSecondsBox.getValue());
+
+                    // Clipboard
+                    settings.setClearClipboardForUnmasked(clearNotMaskedValuesCheckBox.isSelected());
                 });
 
                 settings().generateCssFiles();

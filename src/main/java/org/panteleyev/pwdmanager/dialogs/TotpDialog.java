@@ -10,9 +10,8 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ProgressIndicator;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.input.Clipboard;
-import javafx.scene.input.ClipboardContent;
 import org.panteleyev.fx.BaseDialog;
+import org.panteleyev.pwdmanager.bundles.I18N;
 import org.panteleyev.pwdmanager.otp.TotpGenerator;
 
 import java.util.List;
@@ -28,8 +27,7 @@ import static org.panteleyev.fx.factories.grid.GridPaneFactory.gridPane;
 import static org.panteleyev.fx.factories.grid.GridRow.gridRow;
 import static org.panteleyev.pwdmanager.Constants.UI_BUNDLE;
 import static org.panteleyev.pwdmanager.Styles.STYLE_GRID_PANE;
-import static org.panteleyev.pwdmanager.bundles.I18N.CLOSE;
-import static org.panteleyev.pwdmanager.bundles.I18N.COPY;
+import static org.panteleyev.pwdmanager.service.ClipboardService.clipboard;
 import static org.panteleyev.pwdmanager.settings.Settings.settings;
 
 public class TotpDialog extends BaseDialog<Void> {
@@ -62,10 +60,10 @@ public class TotpDialog extends BaseDialog<Void> {
 
         getDialogPane().setContent(grid);
 
-        var copyButtonType = buttonType(UI_BUNDLE.get(COPY), ButtonBar.ButtonData.LEFT);
+        var copyButtonType = buttonType(UI_BUNDLE.get(I18N.COPY), ButtonBar.ButtonData.LEFT);
         getDialogPane().getButtonTypes().addAll(ButtonType.CLOSE);
         getButton(copyButtonType).ifPresent(b -> b.addEventFilter(ACTION, this::copyCode));
-        getButton(ButtonType.CLOSE).ifPresent(b -> b.setText(UI_BUNDLE.get(CLOSE)));
+        getButton(ButtonType.CLOSE).ifPresent(b -> b.setText(UI_BUNDLE.get(I18N.CLOSE)));
 
         generate();
         timer.scheduleAtFixedRate(new TimerTask() {
@@ -90,10 +88,6 @@ public class TotpDialog extends BaseDialog<Void> {
 
     private void copyCode(ActionEvent event) {
         event.consume();
-
-        var cb = Clipboard.getSystemClipboard();
-        var content = new ClipboardContent();
-        content.putString(codeLabel.getText().trim());
-        cb.setContent(content);
+        clipboard().putString(codeLabel.getText().trim(), true);
     }
 }

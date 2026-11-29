@@ -153,6 +153,24 @@ public final class Settings {
         return generalSettings.get(GeneralSettings.Setting.CURRENT_FILE);
     }
 
+    public void setClearClipboardForUnmasked(boolean value) {
+        generalSettings.put(GeneralSettings.Setting.CLEAR_CLIBOARD_FOR_UNMASKED, value);
+        files.write(ApplicationFiles.AppFile.SETTINGS, generalSettings::save);
+    }
+
+    public boolean getClearClipboardForUnmasked() {
+        return generalSettings.get(GeneralSettings.Setting.CLEAR_CLIBOARD_FOR_UNMASKED);
+    }
+
+    public void setClearClipboardSeconds(int value) {
+        generalSettings.put(GeneralSettings.Setting.CLEAR_CLIPBOARD_SECONDS, value);
+        files.write(ApplicationFiles.AppFile.SETTINGS, generalSettings::save);
+    }
+
+    public int getClearClipboardSeconds() {
+        return generalSettings.get(GeneralSettings.Setting.CLEAR_CLIPBOARD_SECONDS);
+    }
+
     public void loadStageDimensions(Controller controller) {
         windowsSettings.restoreWindowDimensions(controller);
     }

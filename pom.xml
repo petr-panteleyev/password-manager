@@ -7,7 +7,7 @@
 
     <groupId>org.panteleyev</groupId>
     <artifactId>password-manager</artifactId>
-    <version>26.11.2</version>
+    <version>26.11.3</version>
     <packaging>jar</packaging>
 
     <profiles>
@@ -100,7 +100,7 @@
         <jpackageMavenPluginVersion>1.8.0</jpackageMavenPluginVersion>
         <!-- Dependencies -->
         <javaFxVersion>27.0.1</javaFxVersion>
-        <javaXmlVersion>1.0.0</javaXmlVersion>
+        <javaXmlVersion>1.0.1</javaXmlVersion>
         <javaCryptoVersion>1.0.0</javaCryptoVersion>
         <javaUtilVersion>1.0.0</javaUtilVersion>
         <javaFxHelpersVersion>2.6.0</javaFxHelpersVersion>

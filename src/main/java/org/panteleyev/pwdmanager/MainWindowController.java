@@ -41,7 +41,6 @@ import org.panteleyev.pwdmanager.model.Card;
 import org.panteleyev.pwdmanager.model.Note;
 import org.panteleyev.pwdmanager.model.RecordType;
 import org.panteleyev.pwdmanager.model.WalletRecord;
-import org.panteleyev.pwdmanager.service.ClipboardService;
 import org.panteleyev.pwdmanager.service.FileService;
 import org.panteleyev.pwdmanager.service.FileServiceException;
 import org.panteleyev.pwdmanager.service.SearchService;
@@ -79,6 +78,7 @@ import static org.panteleyev.pwdmanager.Shortcuts.SHORTCUT_O;
 import static org.panteleyev.pwdmanager.Shortcuts.SHORTCUT_T;
 import static org.panteleyev.pwdmanager.Shortcuts.SHORTCUT_V;
 import static org.panteleyev.pwdmanager.imprt.ImportUtil.calculateImport;
+import static org.panteleyev.pwdmanager.service.ClipboardService.clipboard;
 import static org.panteleyev.pwdmanager.settings.Settings.settings;
 
 public final class MainWindowController extends Controller {
@@ -96,7 +96,6 @@ public final class MainWindowController extends Controller {
 
     private final CardViewer cardContentView = new CardViewer();
     private final FileService fileService = new FileService();
-    private final ClipboardService clipboardService = new ClipboardService();
     private String currentPassword;
 
     // Actions
@@ -420,10 +419,9 @@ public final class MainWindowController extends Controller {
         }
 
         var pasteEnable = false;
-        if (item != null && clipboardService.isClipboardHasRecord()) {
-            var sourceId = clipboardService.getClipboardUuid();
-            var sourceItem = findRecordById(sourceId);
-            pasteEnable = sourceItem != null && sourceItem.isPresent();
+        if (item != null && clipboard().hasUuid()) {
+            var sourceId = clipboard().getUuid();
+            pasteEnable = findRecordById(sourceId).isPresent();
         }
         pasteAction.disable(!pasteEnable);
 
@@ -461,11 +459,11 @@ public final class MainWindowController extends Controller {
     }
 
     private void onCardCopy() {
-        getSelectedItem().ifPresent(clipboardService::putRecordToClipboard);
+        getSelectedItem().map(WalletRecord::uuid).ifPresent(clipboard()::putUuid);
     }
 
     private void onCardPaste() {
-        var sourceId = clipboardService.getClipboardUuid();
+        var sourceId = clipboard().getUuid();
         if (sourceId == null) {
             return;
         }
@@ -611,8 +609,9 @@ public final class MainWindowController extends Controller {
 
     @Override
     protected void onWindowHiding() {
-        super.onWindowHiding();
         settings().saveWindowsSettings();
+        clipboard().onExit();
+        super.onWindowHiding();
     }
 
     private void onPurge() {
